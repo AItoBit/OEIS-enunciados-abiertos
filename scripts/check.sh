@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Run in the repository root with elan, git, and Python 3 installed.
+set -euo pipefail
+upstream=91804c04e56b45f7b1a8c398737b9df77a3118d8
+if [ ! -d .upstream/.git ]; then
+  git init -q .upstream
+  git -C .upstream remote add origin https://github.com/google-deepmind/formal-conjectures.git
+fi
+if ! git -C .upstream cat-file -e "$upstream^{commit}" 2>/dev/null; then
+  git -C .upstream fetch --depth 1 origin "$upstream"
+fi
+git -C .upstream checkout --quiet --detach "$upstream"
+git -C .upstream diff --exit-code HEAD --
+cmp lean-toolchain .upstream/lean-toolchain
+root="$PWD"
+cd .upstream
+lake env lean --version
+lake exe cache get
+lake --wfail build 'FormalConjectures.OEIS.«228425»'
+for proof in "$root"/Proofs/*.lean; do
+  sha256sum "$proof"
+  lake env lean -DwarningAsError=true "$proof" | tee "$root/audit.log"
+  python3 "$root/scripts/audit.py" "$proof" "$root/audit.log"
+done
