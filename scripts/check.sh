@@ -18,7 +18,7 @@ lake env lean --version
 lake exe cache get
 lake --wfail build 'FormalConjectures.OEIS.«228425»' 'FormalConjectures.OEIS.«157237»' \
   'FormalConjectures.OEIS.«34693»' 'FormalConjectures.OEIS.«3022»' \
-  'FormalConjectures.OEIS.«153330»' 'FormalConjectures.OEIS.«120424»' 'FormalConjectures.OEIS.«245211»' \
+  'FormalConjectures.OEIS.«153330»' 'FormalConjectures.OEIS.«120424»' 'FormalConjectures.OEIS.«245211»' 'FormalConjectures.OEIS.«245212»' \
   'FormalConjectures.OEIS.«63880»' 'FormalConjectures.OEIS.«224»' \
   'FormalConjectures.OEIS.«237348»' 'FormalConjectures.OEIS.«261876»'
 failed=0

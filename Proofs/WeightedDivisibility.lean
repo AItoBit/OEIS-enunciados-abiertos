@@ -50,7 +50,7 @@ theorem prime_pow_dvd_complement {p e m : ℕ} (hp : p.Prime) (hm : 0 < m)
   have hpos : p^e*m ≠ 0 := mul_ne_zero (pow_ne_zero _ hp.ne_zero) hm.ne'
   have he : fullWeight (p^e*m) = (p^e*m) * (p^e*m).divisors.card + a (p^e*m) := by
     rw [fullWeight, ← Nat.insert_self_properDivisors hpos,
-        sum_insert Nat.self_notMem_properDivisors]
+        sum_insert Nat.self_notMem_properDivisors, Nat.insert_self_properDivisors hpos]
     rfl
   rw [he, ha]
   exact dvd_add (dvd_mul_of_dvd_left (dvd_mul_right _ _) _) (dvd_mul_right _ _)

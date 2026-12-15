@@ -20,7 +20,7 @@ def ResidueEstimate : Prop :=
 
 end GapReduction
 
-/-!
+/-
 ## A proof of the third implication using only the individual residue estimate
 
 The analytic input is Theorem 2.23 of Nikzad, Frinkle and Bagherzadeh.
