@@ -16,7 +16,7 @@ This project tracks 371 distinct declarations from 228 modules in the [12 Decemb
 | ---: | --- | --- |
 | 13 | A 29-mark Golomb ruler of length 623 and an elementary lower bound of 576. Optimality is unresolved here. | [Marks and argument](certificates/Results.md) |
 | 27–28 | The proposed big-O estimate is equivalent to boundedness of the ratio. This leaves the choice of direction open. | [Lean equivalence](Proofs/Bounds.lean) |
-| 55 | A sieve argument refutes the lower bound on prime entries. | [Written argument](certificates/A069004.md) |
+| 55 | A sieve argument refutes the lower bound for prime sums of two squares. | [Written argument](certificates/A069004.md) |
 | 84 | The prime-gap score is positive at index 261150. | [Two sieves](certificates/score.py) |
 | 114 | The harmonic-number quotient misses 81. | [Written argument](certificates/HarmonicObstruction.md) |
 | 127 | A period-360 covering excludes an odd distance to the next odd semiprime. | [Certificate](certificates/Semiprime.md) |
