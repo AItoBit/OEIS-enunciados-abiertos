@@ -11,7 +11,7 @@ The second pass focuses on ten more statements where a structural argument can i
 | Rows | What is established | What remains |
 |---|---|---|
 | 4 · [A000224](certificates/RepeatedFactors.md) | No odd composite with at most four distinct primes works, even allowing repeated factors. When squarefree, five primes are also excluded. The quotient cannot be a square. | At least five prime factors, with a repeated factor if there are exactly five. |
-| 48–49 · [A063880](certificates/A063880.md) | At most three primes with multiplicity at least two force the core to be 108. An odd primitive solution needs at least five distinct prime divisors. | Four or more repeated primes in an even alternative and five or more in an odd one. |
+| 48–49 · [A063880](certificates/A063880.md) | The [core is 108 through $10^{30}$](certificates/CoreBound.md) and for any size with at most three repeated primes. An odd primitive solution needs at least six prime bases. An alternative with four prime bases must be divisible by 4096. | Larger cores with at least four repeated primes if even, or six if odd. |
 | 137–138 · [A120424](certificates/HalfFibonacci.md) | Infinitely many unit gaps are equivalent to infinitely many terms that are powers of two. There are at most $O(\sqrt N)$ such gaps through index $N$. Infinitely many would force upper even density above 0.54807. | Decide whether powers of two recur infinitely often and whether the even density has the proposed limit. |
 | 144–145 · [A153330](certificates/CollatzBoth.md) | A bound in [Nikzad, Frinkle and Bagherzadeh, p. 48](https://hexagonmath.org/pdf/2611.00033v1#page=48) implies both the exceptional index sets and the representation by 5 and 8. The [single-orbit argument](certificates/CollatzSingle.md) gets the four index sets directly from Theorem 2.23. Both arguments apply to terminating pairs. | Certify the external analytic estimate and its large finite height record in Lean. |
 | 221 · [A228425](certificates/PolygonalSieve.md) | Only 3, 39 and 99 survive through order one billion. Testing totals through 32 suffices for this exclusion and 31 does not. The sum of reciprocals of the possible orders converges. | Exclude all larger orders and prove sufficiency for every total for each of the three survivors. |
@@ -34,7 +34,7 @@ The [compiler record](verification/lean.txt) includes the SHA-256 digest of each
 | 323 | [Squarefree product identity and exclusion for even prime counts at least four](Proofs/SquarefreeDivisor.lean) and [divisibility by exact prime powers](Proofs/WeightedDivisibility.lean) |
 | 324 | [All prime powers, including the construction direction](Proofs/WeightedDifference.lean) |
 
-The independent arithmetic bounds in the first table can be stronger than the Lean results. In particular the density estimate in row 137, the full two-prime classification in row 323 and the three-prime computation in row 324 are outside the Lean audit.
+The independent arithmetic bounds in the first table can be stronger than the Lean results. In particular the size bound for rows 48–49, the density estimate in row 137, the full two-prime classification in row 323 and the three-prime computation in row 324 are outside the Lean audit.
 
 ## Computation and scope
 
@@ -42,6 +42,8 @@ The independent arithmetic bounds in the first table can be stronger than the Le
 |---|---|---|
 | A000224 | [C++ and GMP](certificates/prime_support.cpp) · [Python reference](certificates/repeated.py) | [9,869,974 Pell solutions](verification/prime-support.txt) · [Three factors in Python](verification/support-python.txt) |
 | A063880 | [Exact rational intervals](certificates/verify_63880.py) | [Cases](certificates/verify_63880.txt) |
+| A063880 | [Adaptive exponent intervals](certificates/adaptive_63880.py) | [Additional prime supports](certificates/adaptive_63880.txt) |
+| A063880 | [Core search](certificates/core_bound.py) | [Dynamic program](certificates/core_bound.txt) · [Closed formula](certificates/core_formula.txt) |
 | A120424 | [Block identities](certificates/check_half_fibonacci.py) | [Test log](certificates/half_fibonacci.log) |
 | A153330 | [Integer and rational checks](certificates/check_collatz_gaps.py) | [Finite record and exceptional pairs](certificates/collatz_gaps.log) |
 | A228425 | [Order sieve](certificates/consecutive_sieve.cpp) · [Sharp cutoff](certificates/cutoff.py) | [Rejections](certificates/consecutive_sieve.txt) · [Trial division](certificates/cutoff.txt) |
@@ -58,6 +60,9 @@ g++ -std=c++17 -O3 -fsanitize=undefined prime_support.cpp -lgmpxx -lgmp -o /tmp/
 /tmp/oeis-support 4
 python3 repeated.py 3
 python3 verify_63880.py
+python3 adaptive_63880.py
+python3 core_bound.py 30
+python3 core_bound.py 30 --formula
 python3 check_half_fibonacci.py
 python3 check_collatz_gaps.py
 g++ -std=c++17 -O3 consecutive_sieve.cpp -o /tmp/oeis-sieve

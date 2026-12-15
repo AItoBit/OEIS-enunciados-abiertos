@@ -25,6 +25,7 @@ Every row has a mathematical note, a reproducible program and a link into its ou
 | 4 | Excludes composites with up to four distinct primes and squarefree products of five primes by exact integer enumeration. | [Repeated factors](certificates/RepeatedFactors.md) · [Squarefree case](certificates/SquareCounts.md) · [Enumeration](verification/square-count.txt) |
 | 13 | A 29-mark Golomb ruler of length 623 and an elementary lower bound of 576. Optimality is unresolved here. | [Marks and argument](certificates/Results.md) |
 | 27–28 | The proposed big-O estimate is equivalent to boundedness of the ratio. This leaves the choice of direction open. | [Lean equivalence](Proofs/Bounds.lean) |
+| 48–49 | The only primitive term through $10^{30}$ is 108. Any odd primitive term has at least six prime bases. | [Bounded theorem](certificates/CoreBound.md) · [Unbounded exclusions](certificates/A063880.md) · [Lean equivalence](Proofs/PrimitiveReduction.lean) |
 | 55 | A sieve argument refutes the lower bound for prime sums of two squares. | [Written argument](certificates/A069004.md) |
 | 84 | The prime-gap score is positive at index 261150. | [Two sieves](certificates/score.py) |
 | 114 | The harmonic-number quotient misses 81. | [Written argument](certificates/HarmonicObstruction.md) |

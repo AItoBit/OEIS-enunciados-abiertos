@@ -1,0 +1,14 @@
+1 odd primes, 99 prefixes, 25 terminal tests.
+2 odd primes, 1394 prefixes, 396 terminal tests.
+3 odd primes, 125176 prefixes, 40672 terminal tests.
+4 odd primes, 141763 prefixes, 44688 terminal tests.
+5 odd primes, 1385471 prefixes, 398360 terminal tests.
+6 odd primes, 1789529 prefixes, 484321 terminal tests.
+7 odd primes, 3029688 prefixes, 717094 terminal tests.
+8 odd primes, 566052 prefixes, 81066 terminal tests.
+9 odd primes, 63506 prefixes, 4984 terminal tests.
+10 odd primes, 846 prefixes, 0 terminal tests.
+11 odd primes, 413 prefixes, 0 terminal tests.
+12 odd primes, 199 prefixes, 0 terminal tests.
+13 odd primes, 150 prefixes, 0 terminal tests.
+Only primitive core up to 1000000000000000000000000000000: 108.

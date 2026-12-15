@@ -102,3 +102,26 @@ if (root/'replay/results.tsv').is_file():
     assert Counter(item['status'] for item in results)=={'SOLUTION':18,'DISPROOF':9}
     assert len(expected)==28
     print('28 complete results, including the 7-module verification of row 276.')
+
+# Check the two size-bound records and the support of the interval calculation.
+def terminal_counts(filename):
+    lines=read("certificates/"+filename).splitlines()
+    assert lines[-1]==f"Only primitive core up to {10**30}: 108."
+    assert len(lines)==14
+    counts=[]
+    for i,line in enumerate(lines[:-1],1):
+        m=re.fullmatch(rf"{i} odd primes, (\d+) prefixes, (\d+) terminal tests\.",line)
+        assert m and int(m[1])>0
+        counts.append(int(m[2]))
+    return counts
+
+terminals=terminal_counts("core_bound.txt")
+assert terminals==terminal_counts("core_formula.txt") and sum(terminals)==1771606
+boxes=read("certificates/adaptive_63880.txt").splitlines()
+assert boxes[0]=="Positive control recovered 108." and boxes[-1]=="All indicated cases excluded."
+coverage=[tuple(map(int,s.split(" | "))) for s in boxes[2:-1]]
+assert [(a,r) for a,r,_,_,_ in coverage]==(
+    [(0,r) for r in range(1,6)]+[(a,3) for a in range(2,12)]+[(2,4),(3,4)])
+assert all(n>0 and splits>=0 and candidates>=0 for _,_,n,splits,candidates in coverage)
+assert 4096*2731**8==12674579186977095086774497447936
+print("A063880 coverage and terminal test counts agree.")
