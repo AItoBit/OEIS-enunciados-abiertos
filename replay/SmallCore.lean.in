@@ -1,0 +1,51 @@
+/-!
+# Consequences of the three-prime exclusion for both A063880 statements
+
+The preceding code is generated from the credited OMA sources and
+Proofs/PrimitiveReduction.lean. See small_core.py for the exact adaptation.
+-/
+
+namespace Replay
+
+open OeisA63880
+
+theorem primitive_small {n : ℕ} (h : IsPrimitiveTerm n) (hc : n.primeFactors.card ≤ 3) :
+    n = 108 :=
+  OMA.R_OeisA63880_unique_primitive_108_R1.small OMA.solution h hc
+
+private theorem primitive_divisor (n : ℕ) (hn : A n) :
+    ∃ d : ℕ, IsPrimitiveTerm d ∧ d ∣ n := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases h : IsPrimitiveTerm n
+    · exact ⟨n, h, dvd_rfl⟩
+    have hd : ∃ d ∈ n.properDivisors, A d := by
+      by_contra! hno
+      apply h
+      rw [IsPrimitiveTerm, Set.isPrimitive_iff]
+      exact ⟨hn, fun d hd => hno d hd⟩
+    obtain ⟨d,hd,ha⟩ := hd
+    obtain ⟨hdiv,hlt⟩ := Nat.mem_properDivisors.mp hd
+    obtain ⟨s,hs,hsd⟩ := ih d hlt ha
+    exact ⟨s,hs,hsd.trans hdiv⟩
+
+theorem congruence_small {n : ℕ} (hn : A n)
+    (hc : (n.primeFactors.filter (fun p => p^2 ∣ n)).card ≤ 3) :
+    n % 216 = 108 := by
+  obtain ⟨d,hd,hdn⟩ := primitive_divisor n hn
+  have sub : d.primeFactors ⊆ n.primeFactors.filter (fun p => p^2 ∣ n) := by
+    intro p hp
+    have hpd := Nat.dvd_of_mem_primeFactors hp
+    have hpn := hpd.trans hdn
+    have h2 := (powerful_of_isPrimitiveTerm hd p hp).trans hdn
+    exact Finset.mem_filter.mpr
+      ⟨Nat.mem_primeFactors.mpr ⟨Nat.prime_of_mem_primeFactors hp, hpn, hn.1.ne'⟩, h2⟩
+  have he := primitive_small hd ((Finset.card_le_card sub).trans hc)
+  rw [he] at hdn
+  have := excludes_216 hn
+  omega
+
+end Replay
+
+#print axioms Replay.primitive_small
+#print axioms Replay.congruence_small

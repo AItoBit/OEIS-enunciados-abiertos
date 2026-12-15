@@ -1,0 +1,45 @@
+name: Check the two restricted A063880 statements
+on:
+  workflow_dispatch:
+  push:
+    paths: ['replay/SmallCore.lean.in', 'replay/small_core.py', '.github/workflows/small-core.yml']
+permissions:
+  contents: read
+jobs:
+  small-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9c07ad104a66d835e6318480010d5c17f940adec
+          path: .upstream
+          persist-credentials: false
+      - name: Fetch only named source files from Open Math Agents
+        run: |
+          git init -q .oma
+          git -C .oma remote add origin https://github.com/lefttosolve2/open-math-agents.git
+          git -C .oma fetch --depth 1 --filter=blob:none origin 80923aae55844ff7b63c78eaec6ea74f63ca0f70
+          git -C .oma sparse-checkout set --no-cone \
+            /reductions/OeisA63880.unique_primitive_108.R1.lean \
+            /proofs/OeisA63880.unique_primitive_108.R1.H1.lean
+          git -C .oma checkout --detach FETCH_HEAD
+      - name: Install elan
+        run: |
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Match the archive and compile dependencies
+        working-directory: .upstream
+        run: |
+          lake env lean --version
+          lake exe cache get
+          cmp FormalConjectures/OEIS/63880.lean ../snapshot/FormalConjectures/OEIS/63880.lean
+          lake build 'FormalConjectures.OEIS.«63880»'
+      - name: Specialize the reduction and audit the two partial statements
+        working-directory: .upstream
+        run: lake env python3 ../replay/small_core.py
