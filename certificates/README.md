@@ -1,6 +1,8 @@
 # Reproduction guide
 
-Run the following from this directory. Python checks use Python 3.11 with SymPy 1.14 and mpmath 1.3 with assertions enabled. Use a recent C++ compiler, GMP and OpenMP for the last group. The largest calculations can run for several minutes.
+The [second-pass guide](../SECOND-PASS.md) covers the extended arguments. To rerun all linked finite checks, start at the repository root and run `python3 verification/recheck.py`. The command runs 19 programs, compares their complete outputs and checks coverage of all 371 rows. It can take several minutes.
+
+Run the following individual commands from this directory. Python checks use Python 3.11 with SymPy 1.14 and mpmath 1.3 with assertions enabled. Use a recent C++ compiler, GMP and OpenMP for the last group. The largest calculations can run for several minutes.
 
 | Rows | Script | Recorded output |
 | --- | --- | --- |

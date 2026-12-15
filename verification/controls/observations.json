@@ -1,0 +1,392 @@
+[
+  {
+    "id": "101_103_0",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 1,
+    "baseline_ns": 5448,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 5859
+  },
+  {
+    "id": "101_103_103",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 2,
+    "baseline_ns": 1943,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 1412
+  },
+  {
+    "id": "101_103_204",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 2,
+    "baseline_ns": 1022,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 931
+  },
+  {
+    "id": "101_103_10197",
+    "expected": "proof",
+    "baseline": "unknown",
+    "baseline_checks": 64,
+    "baseline_ns": 3996,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 1031
+  },
+  {
+    "id": "101_103_10198",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 50,
+    "baseline_ns": 2965,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 812
+  },
+  {
+    "id": "101_103_10199",
+    "expected": "refutation",
+    "baseline": "unknown",
+    "baseline_checks": 64,
+    "baseline_ns": 3445,
+    "candidate": "refutation",
+    "candidate_checks": 1,
+    "candidate_ns": 681
+  },
+  {
+    "id": "101_103_10200",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 51,
+    "baseline_ns": 2834,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 601
+  },
+  {
+    "id": "107_113_0",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 1,
+    "baseline_ns": 1132,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 932
+  },
+  {
+    "id": "107_113_113",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 2,
+    "baseline_ns": 721,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 681
+  },
+  {
+    "id": "107_113_220",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 2,
+    "baseline_ns": 611,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 520
+  },
+  {
+    "id": "107_113_11869",
+    "expected": "proof",
+    "baseline": "unknown",
+    "baseline_checks": 64,
+    "baseline_ns": 3436,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 661
+  },
+  {
+    "id": "107_113_11870",
+    "expected": "proof",
+    "baseline": "unknown",
+    "baseline_checks": 64,
+    "baseline_ns": 3466,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 681
+  },
+  {
+    "id": "107_113_11871",
+    "expected": "refutation",
+    "baseline": "unknown",
+    "baseline_checks": 64,
+    "baseline_ns": 3255,
+    "candidate": "refutation",
+    "candidate_checks": 1,
+    "candidate_ns": 591
+  },
+  {
+    "id": "107_113_11872",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 18,
+    "baseline_ns": 1362,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 561
+  },
+  {
+    "id": "139_149_0",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 1,
+    "baseline_ns": 630,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 591
+  },
+  {
+    "id": "139_149_149",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 2,
+    "baseline_ns": 631,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 511
+  },
+  {
+    "id": "139_149_288",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 2,
+    "baseline_ns": 661,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 641
+  },
+  {
+    "id": "139_149_20421",
+    "expected": "proof",
+    "baseline": "unknown",
+    "baseline_checks": 64,
+    "baseline_ns": 3175,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 540
+  },
+  {
+    "id": "139_149_20422",
+    "expected": "proof",
+    "baseline": "unknown",
+    "baseline_checks": 64,
+    "baseline_ns": 3345,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 581
+  },
+  {
+    "id": "139_149_20423",
+    "expected": "refutation",
+    "baseline": "unknown",
+    "baseline_checks": 64,
+    "baseline_ns": 3184,
+    "candidate": "refutation",
+    "candidate_checks": 1,
+    "candidate_ns": 521
+  },
+  {
+    "id": "139_149_20424",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 14,
+    "baseline_ns": 1071,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 541
+  },
+  {
+    "id": "127_167_0",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 1,
+    "baseline_ns": 691,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 711
+  },
+  {
+    "id": "127_167_167",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 2,
+    "baseline_ns": 571,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 601
+  },
+  {
+    "id": "127_167_294",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 2,
+    "baseline_ns": 651,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 651
+  },
+  {
+    "id": "127_167_20913",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 19,
+    "baseline_ns": 1442,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 671
+  },
+  {
+    "id": "127_167_20914",
+    "expected": "proof",
+    "baseline": "unknown",
+    "baseline_checks": 64,
+    "baseline_ns": 3285,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 611
+  },
+  {
+    "id": "127_167_20915",
+    "expected": "refutation",
+    "baseline": "unknown",
+    "baseline_checks": 64,
+    "baseline_ns": 3315,
+    "candidate": "refutation",
+    "candidate_checks": 1,
+    "candidate_ns": 711
+  },
+  {
+    "id": "127_167_20916",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 54,
+    "baseline_ns": 69436,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 861
+  },
+  {
+    "id": "137_163_0",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 1,
+    "baseline_ns": 781,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 731
+  },
+  {
+    "id": "137_163_163",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 2,
+    "baseline_ns": 882,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 701
+  },
+  {
+    "id": "137_163_300",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 2,
+    "baseline_ns": 711,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 601
+  },
+  {
+    "id": "137_163_22029",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 21,
+    "baseline_ns": 1632,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 671
+  },
+  {
+    "id": "137_163_22030",
+    "expected": "proof",
+    "baseline": "unknown",
+    "baseline_checks": 64,
+    "baseline_ns": 3135,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 531
+  },
+  {
+    "id": "137_163_22031",
+    "expected": "refutation",
+    "baseline": "unknown",
+    "baseline_checks": 64,
+    "baseline_ns": 3245,
+    "candidate": "refutation",
+    "candidate_checks": 1,
+    "candidate_ns": 601
+  },
+  {
+    "id": "137_163_22032",
+    "expected": "proof",
+    "baseline": "proof",
+    "baseline_checks": 58,
+    "baseline_ns": 2895,
+    "candidate": "proof",
+    "candidate_checks": 1,
+    "candidate_ns": 581
+  },
+  {
+    "id": "0_2_12",
+    "expected": "unknown",
+    "baseline": "unknown",
+    "baseline_checks": 0,
+    "baseline_ns": 391,
+    "candidate": "unknown",
+    "candidate_checks": 0,
+    "candidate_ns": 320
+  },
+  {
+    "id": "39_45_144",
+    "expected": "unknown",
+    "baseline": "unknown",
+    "baseline_checks": 0,
+    "baseline_ns": 380,
+    "candidate": "unknown",
+    "candidate_checks": 0,
+    "candidate_ns": 300
+  },
+  {
+    "id": "-3_4_91",
+    "expected": "unknown",
+    "baseline": "unknown",
+    "baseline_checks": 0,
+    "baseline_ns": 261,
+    "candidate": "unknown",
+    "candidate_checks": 0,
+    "candidate_ns": 201
+  },
+  {
+    "id": "7_8_-2",
+    "expected": "unknown",
+    "baseline": "unknown",
+    "baseline_checks": 0,
+    "baseline_ns": 240,
+    "candidate": "unknown",
+    "candidate_checks": 0,
+    "candidate_ns": 240
+  }
+]

@@ -1,12 +1,25 @@
-Selected compiler output from https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49483292267/job/152331831581
-Source revision e9bdc6ec5673da5ff09b0ada81072012c79fcf48
+Selected compiler output from https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49492450228/job/152362178073
+Source revision 6de564ae92a693687dbb2aa45d2713caa2e1fbcd
 Formal Conjectures base 91804c04e56b45f7b1a8c398737b9df77a3118d8
 Formal Conjectures PR https://github.com/google-deepmind/formal-conjectures/pull/10563
 Upstream build https://github.com/google-deepmind/formal-conjectures/actions/runs/49479438287
 Both builds succeeded. The two A157237 names certify the same refutation.
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+✔ [9220/9222] Built FormalConjectures.OEIS.«157237» (7.6s)
 8d90da1ab5166edabe59915ab61cd3a528827adbc7f292ae973e6d817b9c2aa3  Proofs/Bounds.lean
 'OeisA34693.isBigO_iff_bddAbove_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+2a3afd11ccf1b016b1fcf40dcdf7983482623d2c6b4e0b5b9e7d07cd9449b171  Proofs/CollatzBoth.lean
+'OeisA153330.Paper.admissible' depends on axioms: [propext, Quot.sound]
+'OeisA153330.Paper.conjecture2_of_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA153330.Paper.conjecture3_of_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA153330.Paper.checkSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA153330.Paper.checkThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+9732a611635f9cde2aa4f91dc7ac83441a8f31251956fc544d04844369e28fec  Proofs/CollatzResidue.lean
+'GapReduction.of_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+edcb00339074ce5854e677f2024e307e3131b0aa06e95736497c9f7957a55c55  Proofs/ConsecutiveCutoff.lean
+'OeisA228425.obstruction_32158935' depends on axioms: [propext, Quot.sound]
+407f35ced3598ab579fb902ef07cc932b41a13eae756bd1ddf190e46aa0e340a  Proofs/ConsecutiveOrders.lean
+'OeisA228425.conjecture_2_prime_pattern' depends on axioms: [propext, Quot.sound]
 2e6b86b667c4a8cb1ed48460928cf825c0f98cf3798ce91dba69dcda68da9769  Proofs/Counterexample.lean
 'OeisA157237.not_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
 86c274c4b68c5388c337c697575268cf2feb84326bd66565f343137036733904  Proofs/Exclusions.lean
@@ -15,13 +28,39 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 a383723659762dcc014fd1bf6139adc74a4589b8d284057af0cbad29183f7bc5  Proofs/FourSquareDescent.lean
 'OeisA261876.hasRepresentation18_four_mul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA261876.failure18_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ffe6c63890fa36b8bdc9fd8e2b91b35399ef8bbf130ebc5f07017c3e660eb10d  Proofs/HalfFibonacci.lean
+'OeisA120424.power_forces_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA120424.infinite_units_iff_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
 466bc460a19033573ce857ddf1a5b6a319ea113561488d626b06abccf008fd04  Proofs/PolygonalPairs.lean
 'OeisA228425.obstruction_3_22' depends on axioms: [propext, Quot.sound]
 fa57fafa1463c57693d7c1bab74c5077239e0e3ca2ec592bf0b3d332dd7e7ff7  Proofs/PrimePairs.lean
 'OeisA237348.shifted_prime_pair_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA237348.large_pair_of_shifted_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA237348.twin_primes_of_eventual_shifted_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+2bc76e46319853ac46582019aab6909732b7509610a9f64afc94f2fd3ca19da7  Proofs/PrimitiveReduction.lean
+'OeisA63880.uniqueness_iff_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA63880.congruence_iff_uniqueness_and_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA63880.excludes_216' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA63880.original_statements_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 d71398a2a324c2fd38aeeae2727f4557434eeac1e826792231b9cef046acc4e9  Proofs/Ruler.lean
 'OeisA3022.a_29_le_623' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [9211/9211] Built FormalConjectures.OEIS.«157237» (4.2s)
+243ff05124ff8c132f8477d30a61b2a9146044d28fbf0b1ec8a82ca41b656347  Proofs/SquareQuotient.lean
+'OeisA224.modulus_le_square_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA224.no_large_square_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+a9c24b6081ce8d6a0140809c033618c5c49ed9348cd51669fdf5ea9bf28343aa  Proofs/SquarefreeDivisor.lean
+'OeisA245211.squarefree_weighted_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA245211.tau_le_twice_prime_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA245211.three_dvd_of_even_card_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA245211.no_even_card_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+3d0211d062be56e87f17f5c3a76670a8b9ad87ddf5c19ae1eac0c5911bb9a1cd  Proofs/TwoPrimePowers.lean
+'OeisA63880.eq_108_of_two_prime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+36709b7afbc8dd883db9bb7c4673863366c52088c69bd7cfc33604144028618c  Proofs/WeightedDifference.lean
+'OeisA245212.gap_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA245212.at_power_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA245212.prime_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+76b56366daec3ad5d18563d20b9e3e0e8d1cc14ec14e248a60212e79932a36b5  Proofs/WeightedDivisibility.lean
+'OeisA245211.fullWeight_prime_pow_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA245211.prime_pow_dvd_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA245211.not_fixed_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9211/9211] Built FormalConjectures.OEIS.«157237» (5.0s)
 'OeisA157237.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]

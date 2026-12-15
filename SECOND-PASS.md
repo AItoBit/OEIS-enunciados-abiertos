@@ -4,7 +4,7 @@
 
 [Row 275](replay/README.md#scope-of-the-replay) now has a complete Lean replay of the refutation at $n=4722$. This brings the replay count to 27, including 18 proofs and 9 refutations. The counterexample was already known.
 
-The second pass focuses on nine more statements where a structural argument can improve on the initial computation. The complete results in the replay table are counted separately. No partial statement below is counted as a complete Lean solution to the original conjecture.
+The second pass focuses on ten more statements where a structural argument can improve on the initial computation. The complete results in the replay table are counted separately. No partial statement below is counted as a complete Lean solution to the original conjecture.
 
 ## Results and remaining steps
 
@@ -16,6 +16,25 @@ The second pass focuses on nine more statements where a structural argument can 
 | 144–145 · [A153330](certificates/CollatzBoth.md) | A bound in [Nikzad, Frinkle and Bagherzadeh, p. 48](https://hexagonmath.org/pdf/2611.00033v1#page=48) implies both the exceptional index sets and the representation by 5 and 8. The [single-orbit argument](certificates/CollatzSingle.md) gets the four index sets directly from Theorem 2.23. Both arguments apply to terminating pairs. | Certify the external analytic estimate and its large finite height record in Lean. |
 | 221 · [A228425](certificates/PolygonalSieve.md) | Only 3, 39 and 99 survive through order one billion. Testing totals through 32 suffices for this exclusion and 31 does not. The sum of reciprocals of the possible orders converges. | Exclude all larger orders and prove sufficiency for every total for each of the three survivors. |
 | 323 · [A245211](certificates/squarefree_cycles.md) | The only squarefree fixed point with at most 104 prime factors, or with an even number of prime factors, is 21. For [arbitrary multiplicities](certificates/FixedSupport.md), 21 is the only fixed point with at most two primes. Every fixed number of distinct primes admits an effective finite search. | Non-squarefree numbers with three or more distinct primes, and squarefree cases with odd prime count above 104. |
+| 324 · [A245212](certificates/WeightedDifference.md) | The equality holds for powers of two. Every other number with at most two distinct prime factors is excluded. All odd numbers greater than one with at most three primes are excluded. | Even numbers with two or more distinct odd prime factors and odd numbers with at least four distinct primes. |
+
+## What Lean checked
+
+[Build and axiom checks](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49492450228) · [All local proof modules](Proofs/)
+
+The [compiler record](verification/lean.txt) includes the SHA-256 digest of each source and the transitive axiom reports. The second pass adds 11 modules with 27 named checks, including two explicit type comparisons. These counts measure proof work, not additional complete conjectures. All 18 local modules use Lean 4.34.1 with [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/91804c04e56b45f7b1a8c398737b9df77a3118d8) and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) pinned.
+
+| Rows | Lean results |
+|---|---|
+| 4 | [The square count and the obstruction for square quotients larger than four](Proofs/SquareQuotient.lean) |
+| 48–49 | [The two-prime-power case](Proofs/TwoPrimePowers.lean) and [equivalence of the two original conjectures](Proofs/PrimitiveReduction.lean) |
+| 138 | [Infinitely many unit differences if and only if infinitely many terms are powers of two](Proofs/HalfFibonacci.lean) |
+| 144–145 | [Both original conclusions from the adjacent-pair bound](Proofs/CollatzBoth.lean) and [the third conjecture from the individual bound](Proofs/CollatzResidue.lean). These statements have explicit unproved hypotheses. |
+| 221 | [Simultaneous necessary primes](Proofs/ConsecutiveOrders.lean) and [the exact obstruction at order 32,158,935](Proofs/ConsecutiveCutoff.lean) |
+| 323 | [Squarefree product identity and exclusion for even prime counts at least four](Proofs/SquarefreeDivisor.lean) and [divisibility by exact prime powers](Proofs/WeightedDivisibility.lean) |
+| 324 | [All prime powers, including the construction direction](Proofs/WeightedDifference.lean) |
+
+The independent arithmetic bounds in the first table can be stronger than the Lean results. In particular the density estimate in row 137, the full two-prime classification in row 323 and the three-prime computation in row 324 are outside the Lean audit.
 
 ## Computation and scope
 
@@ -28,6 +47,8 @@ The second pass focuses on nine more statements where a structural argument can 
 | A228425 | [Order sieve](certificates/consecutive_sieve.cpp) · [Sharp cutoff](certificates/cutoff.py) | [Rejections](certificates/consecutive_sieve.txt) · [Trial division](certificates/cutoff.txt) |
 | A245211 | [Two-prime cross-check](certificates/two_support.py) | [529 exponent pairs](certificates/two_support.txt) |
 | A245211 | [Cycle verifier](certificates/squarefree_cycles.py) · [Primality certificates](certificates/multipliers.json) | [Odd counts up to 103](certificates/squarefree_cycles.txt) |
+| A245212 | [Exponent boxes](certificates/odd_support.py) | [15,528 terminal boxes](certificates/odd_support.txt) |
+| A245212 | [Independent ordered calculation](certificates/ordered.py) | [66,474 ordered pairs](certificates/ordered.txt) |
 
 From the repository root, run the following with assertions enabled and GMP and SymPy installed.
 
@@ -44,6 +65,10 @@ g++ -std=c++17 -O3 consecutive_sieve.cpp -o /tmp/oeis-sieve
 python3 cutoff.py
 python3 two_support.py
 python3 squarefree_cycles.py
+python3 odd_support.py
+python3 ordered.py
 ```
 
-All nine results above retain their original hypotheses. Arithmetic verifiers, written arguments and Lean proofs have different scopes. An external estimate used in the Collatz argument is an explicit mathematical dependency. The calculations cover the finite pieces listed in the [note](certificates/CollatzBoth.md). No priority claim is made.
+All ten results above retain their original hypotheses. Arithmetic verifiers, written arguments and Lean proofs have different scopes. An external estimate used in the Collatz argument is an explicit mathematical dependency. The calculations cover the finite pieces listed in the [note](certificates/CollatzBoth.md). No priority claim is made.
+
+The [39 separate arithmetic controls](verification/controls/README.md) test a witness search method. They are outside the OEIS count.

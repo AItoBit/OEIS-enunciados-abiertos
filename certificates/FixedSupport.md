@@ -1,6 +1,6 @@
 # A245211 with a fixed number of distinct prime factors
 
-[Statement 323](../snapshot/FormalConjectures/OEIS/245211.lean#L66) asks whether
+[OEIS A245211](https://github.com/oeis/oeisdata/blob/main/seq/A245/A245211.seq) · [Statement 323](../snapshot/FormalConjectures/OEIS/245211.lean#L66) asks whether
 $21$ is the only positive integer $n$ equal to the sum of $d\tau(d)$ over its
 proper positive divisors. Here $\tau$ counts divisors. The argument below
 allows arbitrary multiplicities.
@@ -130,7 +130,7 @@ $$
 q-1<bh(p-1)<(T+1)p<6p^2/5.
 $$
 Consequently $k(q-1)^2<(54/125)p^5<p^5/2$ and
-$(T+1)(p-1)^2<2p^3<p^5/2$. This contradicts $p^a\ge p^5$.
+$(T+1)(p-1)^2<2p^3<p^5/2$. Since $p\ge11$, the combined bound divided by $p^5$ is at most $54/125+2/121=6784/15125<1/2$. This contradicts $p^a\ge p^5$.
 
 If $p-1=a(b+1)$, then $G=(b+1)(1-p^{-a})/(p-1)^2$. Substitution gives
 $$
@@ -157,3 +157,7 @@ For $a=4$ the lower bound on $G$ gives
 $D\ge2(p^4-1)/(p-1)^2>2p^2>11=T+1$, a contradiction.
 For $a=1$, $D=p-2$ divides 5, so $p=3$ or $7$.
 Only $p=3,q=7$ has $p<q$, completing the argument.
+
+## Related work and scope
+
+M. A. Sugui, [Formal Verification of Parity Obstructions and Fixed-Point Exclusions for Proper-Divisor Moments](https://doi.org/10.5281/zenodo.24372700), reports parity, dominance and prime-power obstructions, and classifications for small numbers of factors counted with multiplicity. We used the abstract for context and did not verify that separate Lean project. This note bounds the number of **distinct** prime divisors while allowing repeated factors of arbitrary exponent. All estimates used here are derived above. No priority claim is intended.

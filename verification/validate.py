@@ -27,7 +27,8 @@ report=read("verification/lean.txt")
 proofs=sorted((root/'Proofs').glob('*.lean'))
 for proof in proofs:
     assert digest(proof)+'  Proofs/'+proof.name in report, proof.name
-    assert not re.search(r'\b(axiom|admit|sorry|native_decide|unsafe)\b',proof.read_text())
+    assert not re.search(r'\b(axiom|admit|sorry|sorryAx|native_decide|unsafe|ofReduceBool|trustCompiler)\b|decide\s*\+native', proof.read_text())
+    assert re.search(r'^#print axioms ',proof.read_text(),re.M),proof.name
     for name in re.findall(r"^#print axioms (\S+)",proof.read_text(),re.M):
         assert "'"+name+"' depends on axioms:" in report,name
 for axioms in re.findall(r"depends on axioms: \[(.*?)\]",report):

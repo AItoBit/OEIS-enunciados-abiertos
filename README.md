@@ -6,11 +6,11 @@ This project tracks 371 distinct declarations from 228 modules in the [12 Decemb
 
 ## Results as of 15 December 2026
 
-**27 of 371 statements have a complete Lean result reproduced here.** There are 18 proofs and 9 refutations. These are [individually checked third-party formalizations](replay/README.md) with credit, source revisions, file hashes and build logs. Our shorter proof for row 147 settles the same statement and is counted once. The [seven local proof files](Proofs/) also contain partial results, which do not add to the total.
+**27 of 371 statements have a complete Lean result reproduced here.** There are 18 proofs and 9 refutations. These are [individually checked third-party formalizations](replay/README.md) with credit, source revisions, file hashes and build logs. Our shorter proof for row 147 settles the same statement and is counted once. The [18 local proof files](Proofs/) also contain partial results, which do not add to the total.
 
 One further statement, row 276, has [Dev Pratap Singh’s external Lean verification](https://isitsolved.com/lean/receipts/d0d38bb1bf4c). Independent integer computations here confirm its counterexample. Its full Lean proof has not been reproduced here. The other 343 rows have no full proof or disproof certified in this review. A status here describes the evidence collected for the supplied snapshot. It does not determine the current state of the literature.
 
-Every row has a mathematical note, a reproducible program and a link into its output. Some programs check only small cases or approximate a quantity. The [reproduction guide](certificates/README.md) explains what was measured. Run `python3 verification/validate.py` from the root to check the ledger, proof hashes and result counts.
+Every row has a mathematical note, a reproducible program and a link into its output. Some programs check only small cases or approximate a quantity. The [reproduction guide](certificates/README.md) explains what was measured. Use [the batch checker](verification/recheck.py) to rerun all 19 programs linked by the ledger. Run `python3 verification/validate.py` from the root to check the ledger, proof hashes and result counts.
 
 ## A157237
 
@@ -34,6 +34,7 @@ Every row has a mathematical note, a reproducible program and a link into its ou
 | 224 | Lean proves the forward implication for all 748 pairs. The 717 excluded pairs fail by $n=39$. The 31 survivors [pass through one million](verification/survivors.csv). Sufficiency for all inputs remains open here. | [Proof](Proofs/Exclusions.lean) · [Classification](certificates/polygonal_pairs.py) |
 | 275–277 | Independent compositeness tests for the three counterexamples by Dev Pratap Singh. | [GMP verifier](certificates/verify_234360.cpp) |
 | 323 | For any fixed number of distinct primes, all exponents and primes are effectively bounded. With at most two primes, 21 is the sole fixed point. | [Proof](certificates/FixedSupport.md) · [Squarefree case](certificates/squarefree_cycles.md) |
+| 324 | The power-of-two characterization holds for all numbers with at most two distinct primes and all odd numbers with at most three. | [Proof](certificates/WeightedDifference.md) · [Lean prime powers](Proofs/WeightedDifference.lean) |
 | 343 | The triple $(18,38,18)$ fails at $822335$ and its multiples by powers of four. The base case uses exhaustive integer arithmetic. | [Descent](certificates/arguments.md) · [Base case](certificates/verify_261876.py) |
 
 See the [mathematical review](certificates/review.md) for dependencies and limitations. Several results were known. The notes identify the prior work used. This project uses AI-assisted research and formalization.

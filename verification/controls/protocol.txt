@@ -1,0 +1,7 @@
+Scope: representation n=ax+by with a,b positive coprime integers and n>=0.
+Beyond this scope decline to decide. No pair uses 5 and 8.
+Candidate and baseline have at most 64 y values and 1 second per case in Python.
+Baseline: test nonnegative y in increasing order and stop at 64 or when by exceeds n.
+Candidate: solve by=n (mod a), test the least nonnegative y, rule out all larger lifts if by>n.
+Hypothesis: on the reserved larger-generator examples, the latter decides more cases exactly.
+Expected labels from a separate additive dynamic program. Reject any incorrect decision or regression.

@@ -106,3 +106,23 @@ and the analytic proof of the high-orbit estimate remain external.
 The finite checks do not certify either of them. The Lean results are
 conditional reductions and make no claim to a complete formal proof
 of the preprint.
+
+## The third statement from the individual bound
+
+For a terminating orbit starting at $n$, put $s=E+O$ and let $d=O$ be
+its number of odd steps. The individual estimate and the elementary lower
+bound amount to $n6^d\le2^s$ and $3\cdot2^s<4n6^d$.
+Use $t,e$ for the second member of a terminating pair. At $n\ge8$ these
+inequalities imply
+$$
+3/4 < 2^{t-s}6^{d-e} < (4/3)(n+1)/n \le 3/2.
+$$
+After cancelling the common powers, if $|t-s|<28$ then $|d-e|\le10$
+because $6^{11}>2\cdot 2^{27}$. Enumerate the signed exponent differences
+in this band, omitting $t-s=1,3,6$ as in the statement. Each remaining
+$z=|t-s|$ has $z=5x+8y$ with $y=2z\bmod 5$ and $x=(z-8y)/5$.
+For $z\ge28$ the induction above applies. The seven smaller starting
+points have differences $1,6,-5,3,3,8,-13$, so their eligible magnitudes
+are also representable. This argument uses only an individual estimate,
+even when the exponents $d,e$ are supplied existentially. The
+[argument for the second statement](CollatzSingle.md) needs the actual odd-step counts.

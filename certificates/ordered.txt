@@ -1,0 +1,3 @@
+(3, 5, 7) max a=9 max b=299 ordered pairs=2380 in-range roots=727 direct tests=0 solutions=0
+(3, 5, 11) max a=27 max b=896 ordered pairs=12352 in-range roots=2387 direct tests=0 solutions=0
+(3, 5, 13) max a=53 max b=3465 ordered pairs=51742 in-range roots=9962 direct tests=0 solutions=0
