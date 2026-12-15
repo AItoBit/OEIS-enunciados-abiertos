@@ -1,0 +1,8 @@
+Equation (164), floor of weighted sum times 10^30: 93657291203212905564205748075
+Equation (164), weighted sum < 3/32: verified
+Sufficient residue record for 1 <= n < 2^20: verified
+Equation (165), rational upper bound < 1.331964: verified
+Individual-residue argument, all small cases: verified
+Adjacent pairs 1 <= n < 39999, exceptions n -> v: {1: 1, 2: 6, 4: 3, 5: 3, 8: 16}
+Strict band, d -> (k, x, y): {0: (0, 0, 0), 2: (5, 1, 0), 3: (8, 0, 1), 4: (10, 2, 0), 5: (13, 1, 1), 7: (18, 2, 1), 8: (21, 1, 2), 9: (23, 3, 1), 10: (26, 2, 2)}
+Inductive bases 28 through 32: verified

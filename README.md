@@ -1,6 +1,6 @@
 # OEIS in Lean 4
 
-[**All 371 declarations**](PROGRESS.md) · [Formal Conjectures submissions](SUBMISSIONS.md) · [CSV](progress.csv) · [Original index](snapshot/INDICE.md) · [Lean checks](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/workflows/lean.yml)
+[**All 371 declarations**](PROGRESS.md) · [Formal Conjectures submissions](SUBMISSIONS.md) · [Second pass](SECOND-PASS.md) · [CSV](progress.csv) · [Original index](snapshot/INDICE.md) · [Lean checks](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/workflows/lean.yml)
 
 This project tracks 371 distinct declarations from 228 modules in the [12 December 2026 snapshot of Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/OEIS). Each row links to the statement, gives a mathematical observation or a remaining obstacle and records related work where available.
 
@@ -22,7 +22,7 @@ Every row has a mathematical note, a reproducible program and a link into its ou
 
 | Row | What the argument establishes | Evidence |
 | ---: | --- | --- |
-| 4 | Excludes composite prime powers and squarefree products of two to five primes by a written reduction and exact integer enumeration. | [Argument](certificates/SquareCounts.md) · [Enumeration](verification/square-count.txt) |
+| 4 | Excludes composites with up to four distinct primes and squarefree products of five primes by exact integer enumeration. | [Repeated factors](certificates/RepeatedFactors.md) · [Squarefree case](certificates/SquareCounts.md) · [Enumeration](verification/square-count.txt) |
 | 13 | A 29-mark Golomb ruler of length 623 and an elementary lower bound of 576. Optimality is unresolved here. | [Marks and argument](certificates/Results.md) |
 | 27–28 | The proposed big-O estimate is equivalent to boundedness of the ratio. This leaves the choice of direction open. | [Lean equivalence](Proofs/Bounds.lean) |
 | 55 | A sieve argument refutes the lower bound for prime sums of two squares. | [Written argument](certificates/A069004.md) |

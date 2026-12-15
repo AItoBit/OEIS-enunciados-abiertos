@@ -1,0 +1,6 @@
+Maximum number of distinct prime factors: 3
+Upper bound used for K: 213
+Upper bound on Y in bits: 3783
+Positive Pell solutions enumerated: 245390
+After parity and size filters: 199449
+Remaining candidates: 0
