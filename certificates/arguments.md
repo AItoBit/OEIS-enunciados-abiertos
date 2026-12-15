@@ -74,3 +74,18 @@ For every nonnegative $k$, the same $(18,38,18)$ assertion fails at $4^k\cdot822
 ## A237348, rows 293 and 294, a necessary quantitative bound
 
 Fix $d$ and let $p_i$ denote the one-based $i$-th prime. Suppose every integer in $(N,X]$ admits the required split $k+m$. Define $A=\{1\le i\le p_X:p_i+2d\text{ is prime}\}$ for $X>0$. Each split yields $(k,p_m)\in A\times A$ because $k\le X\le p_X$ and $p_m\le p_X$. The sum $k+m$ can be recovered as $k+\pi(p_m)$, so there are at most $|A|^2$ possible sums. Hence $X-N\le|A|^2$. At $d=1$, eventual coverage forces infinitely many twin primes.
+
+## Independent enumeration for row 343
+
+The [second verifier](crosscheck_261876.cpp) loops over $a\le b\le c$ under
+$4a^2\le n$, $3b^2\le n-a^2$, $2c^2\le n-a^2-b^2$. A table of exact
+squares supplies $d\ge c$ whenever $n-a^2-b^2-c^2=d^2$. Starting from each
+sorted tuple, lexicographic permutation enumerates each distinct ordering once,
+including when coordinates coincide. Integer comparisons correct the initial
+floating-point estimate of the square root before any decision is made.
+
+For $822335$ there are 20,786 sorted tuples. Their 496,920 orderings give zero
+hits, as in the sum-of-two-squares enumeration. See [both counts for each
+case](../verification/four-squares.txt). The [Lean descent](../Proofs/FourSquareDescent.lean)
+takes failure at the base as a hypothesis. The computational proof of this
+base case is separate from the Lean proof of propagation.

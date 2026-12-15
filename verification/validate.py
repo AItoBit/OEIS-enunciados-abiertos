@@ -1,0 +1,69 @@
+"""Audit ledger coverage, links, SHA-256 digests and classification against raw reports."""
+from pathlib import Path
+import csv
+import hashlib
+import re
+from collections import Counter
+
+root=Path(__file__).resolve().parents[1]
+def read(path):
+    return (root/path).read_text(encoding="utf-8-sig")
+def table(path,delimiter=","):
+    with (root/path).open(encoding="utf-8-sig") as file:
+        return list(csv.DictReader(file,delimiter=delimiter))
+def digest(path):
+    return hashlib.sha256((root/path).read_bytes()).hexdigest()
+
+if not __debug__:
+    raise SystemExit("Assertions required.")
+source=table("snapshot/indice-completo.csv")
+rows=table("progress.csv")
+assert len(rows)==len(source)==len(set(r['declaration'] for r in rows))==371
+assert len(set(s['archivo_lean'] for s in source))==228
+ledger=read("PROGRESS.md").splitlines()
+entry=[l for l in ledger if re.match(r'^\| \d+ \| ',l)]
+assert len(entry)==371
+report=read("verification/lean.txt")
+proofs=sorted((root/'Proofs').glob('*.lean'))
+for proof in proofs:
+    assert digest(proof)+'  Proofs/'+proof.name in report, proof.name
+    assert not re.search(r'\b(axiom|admit|sorry|native_decide|unsafe)\b',proof.read_text())
+    for name in re.findall(r"^#print axioms (\S+)",proof.read_text(),re.M):
+        assert "'"+name+"' depends on axioms:" in report,name
+for axioms in re.findall(r"depends on axioms: \[(.*?)\]",report):
+    assert set(axioms.split(", "))<= {"propext","Classical.choice","Quot.sound"}
+expected={147:"Verified refutation"}
+if (root/'replay/results.tsv').is_file():
+    results=table('replay/results.tsv','\t')
+    assert len(results)==len(set(x['row'] for x in results))==27
+    for result in results:
+        i=int(result['row'])
+        assert rows[i-1]['declaration']==result['declaration']
+        assert result['status']==rows[i-1]['replay']
+        if result['status'] in ('SOLUTION','DISPROOF'):
+            assert re.fullmatch('[a-f0-9]{64}',result['sha256'])
+            assert set(result['detail'].split(','))<={'Classical.choice','propext','Quot.sound'}
+            value='Verified proof' if result['status']=='SOLUTION' else 'Verified refutation'
+            assert expected.setdefault(i,value)==value
+for i,(s,r,md) in enumerate(zip(source,rows,entry),1):
+    assert int(r['row'])==i and md.startswith(f"| {i} | ")
+    assert (s['oeis'],s['declaracion_lean'],s['fuente_lean'])==(r['oeis'],r['declaration'],r['source'])
+    assert r['note'] and r['declaration'] in md and r['status'] in md
+    path='snapshot/'+s['archivo_lean']
+    line=int(s['linea'])
+    decl=read(path).splitlines()[line-1]
+    assert 'theorem' in decl and r['declaration'].split('.')[-1] in decl
+    assert f'({path}#L{line})' in md
+    if i in expected or r['status'].startswith('Verified'):
+        assert expected.get(i)==r['status'],i
+    for link in ['reference','calculation','lean']:
+        if r[link]:
+            assert (root/r[link].split('/blob/main/')[1]).is_file(),(i,link)
+for doc in root.rglob('*.md'):
+    if 'snapshot' in doc.parts or any(p.startswith('.') for p in doc.relative_to(root).parts):
+        continue
+    for href in re.findall(r'\]\(([^ )]+)\)',doc.read_text()):
+        if href.startswith(('https://','http://','#')): continue
+        assert (doc.parent/href.split('#')[0]).exists(),(doc,href)
+print('371 distinct declarations in 228 modules. Statement links and proof digests checked.')
+print(dict(Counter(r['status'] for r in rows)))
