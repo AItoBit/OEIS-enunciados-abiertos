@@ -29,7 +29,7 @@ jobs:
         working-directory: fc
         run: |
           cmp FormalConjectures/OEIS/234360.lean ../snapshot/FormalConjectures/OEIS/234360.lean
-          curl --retry 4 -fsSL 'https://raw.githubusercontent.com/DomTheDeveloper/open-math-agents/267598e550bec68532650b2d9d3f0889fb184a9f/proofs/OeisA234360.conjecture_3.lean' -o proof.txt
+          curl --retry 7 -fsSL 'https://raw.githubusercontent.com/DomTheDeveloper/open-math-agents/267598e550bec68532650b2d9d3f0889fb184a9f/proofs/OeisA234360.conjecture_3.lean' -o proof.txt
           python3 ../replay/partition.py proof.txt
           sha256sum SunProofBase.lean Interval?.lean Reassemble.lean
       - name: Install elan
@@ -43,11 +43,11 @@ jobs:
           lake env lean --version
           lake exe cache get
           lake build 'FormalConjectures.OEIS.«234360»'
-          lake env lean -o SunProofBase.olean SunProofBase.lean
+          lake env lean -o .lake/build/lib/lean/SunProofBase.olean SunProofBase.lean
       - name: Compile the assigned intervals
         working-directory: fc
         run: |
-          lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -j3 -o "Interval$LANE.olean" "Interval$LANE.lean"'
+          lake env lean -j3 -o "Interval$LANE.olean" "Interval$LANE.lean"
           sha256sum "Interval$LANE.olean"
       - uses: actions/upload-artifact@v4
         with:
@@ -73,7 +73,7 @@ jobs:
         working-directory: fc
         run: |
           cmp FormalConjectures/OEIS/234360.lean ../snapshot/FormalConjectures/OEIS/234360.lean
-          curl --retry 4 -fsSL 'https://raw.githubusercontent.com/DomTheDeveloper/open-math-agents/267598e550bec68532650b2d9d3f0889fb184a9f/proofs/OeisA234360.conjecture_3.lean' -o proof.txt
+          curl --retry 7 -fsSL 'https://raw.githubusercontent.com/DomTheDeveloper/open-math-agents/267598e550bec68532650b2d9d3f0889fb184a9f/proofs/OeisA234360.conjecture_3.lean' -o proof.txt
           python3 ../replay/partition.py proof.txt
           sha256sum SunProofBase.lean Interval?.lean Reassemble.lean
       - name: Install elan
@@ -87,7 +87,7 @@ jobs:
           lake env lean --version
           lake exe cache get
           lake build 'FormalConjectures.OEIS.«234360»'
-          lake env lean -o SunProofBase.olean SunProofBase.lean
+          lake env lean -o .lake/build/lib/lean/SunProofBase.olean SunProofBase.lean
       - uses: actions/download-artifact@v4
         with:
           pattern: interval-*
@@ -98,6 +98,7 @@ jobs:
         run: |
           set -o pipefail
           sha256sum Interval?.olean
-          lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean Reassemble.lean' | tee final.log
+          cp Interval?.olean .lake/build/lib/lean/
+          lake env lean Reassemble.lean | tee final.log
           python3 ../scripts/audit.py Reassemble.lean final.log
           grep -F "'Replay.check276' depends on axioms:" final.log
