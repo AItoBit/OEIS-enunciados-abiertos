@@ -1,0 +1,27 @@
+A063880, rows 48 and 49 with restricted prime counts
+https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49497950606/job/152380750185
+Project revision 1997813f922358effc1d2424a5046015e495e0ac
+Formal Conjectures revision 9c07ad104a66d835e6318480010d5c17f940adec
+Open Math Agents revision 80923aae55844ff7b63c78eaec6ea74f63ca0f70
+
+Project files at that revision
+da6ff797fa9f17572fbac13f566a3ca4f8ba7637a77eeef6ab8f8edef6b42478  replay/SmallCore.lean.in
+ccd415baa19cb2284af818bf35f5922496926b172ba74631cb64b2dfeeca4b72  replay/small_core.py
+2bc76e46319853ac46582019aab6909732b7509610a9f64afc94f2fd3ca19da7  Proofs/PrimitiveReduction.lean
+4845d95b5c4336d972d820c9c3bfad7ce06da7370811eb56838b3f4471908af2  .github/workflows/small-core.yml
+
+Selected compiler and job output
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+c510d10a53080716b43132736ce1cdfd2565bda8194b8f097d1af2f87245454a reductions/OeisA63880.unique_primitive_108.R1.lean
+6aee3b9b4a17a8a58be5afc4fb0296d9beac6232e435e73aa570ea30bdba9130 proofs/OeisA63880.unique_primitive_108.R1.H1.lean
+99625805de50deaeb2db791b7e503133364a9d5cc2c44e0ab3fe75edf3f01907 SmallCore.lean
+SmallCore.lean:7:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+SmallCore.lean:966:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+'OeisA63880.uniqueness_iff_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA63880.congruence_iff_uniqueness_and_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA63880.excludes_216' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA63880.original_statements_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallCore.lean:1134:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+'Replay.primitive_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay.congruence_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+A063880 restricted results passed.

@@ -27,7 +27,7 @@ The [compiler record](verification/lean.txt) includes the SHA-256 digest of each
 | Rows | Lean results |
 |---|---|
 | 4 | [The square count and the obstruction for square quotients larger than four](Proofs/SquareQuotient.lean) |
-| 48–49 | [The two-prime-power case](Proofs/TwoPrimePowers.lean) and [equivalence of the two original conjectures](Proofs/PrimitiveReduction.lean) |
+| 48–49 | [The two-prime-power case](Proofs/TwoPrimePowers.lean) and [equivalence of the two original conjectures](Proofs/PrimitiveReduction.lean). A [separate Lean run](replay/SmallCore.md) proves both restricted statements through three repeated primes. |
 | 138 | [Infinitely many unit differences if and only if infinitely many terms are powers of two](Proofs/HalfFibonacci.lean) |
 | 144–145 | [Both original conclusions from the adjacent-pair bound](Proofs/CollatzBoth.lean) and [the third conjecture from the individual bound](Proofs/CollatzResidue.lean). These statements have explicit unproved hypotheses. |
 | 221 | [Simultaneous necessary primes](Proofs/ConsecutiveOrders.lean) and [the exact obstruction at order 32,158,935](Proofs/ConsecutiveCutoff.lean) |
@@ -38,11 +38,14 @@ The independent arithmetic bounds in the first table can be stronger than the Le
 
 ## Computation and scope
 
+The [combined rerun](verification/finite-recheck.txt) matched the output records from all 19 programs linked by the [371 rows](progress.csv). The [batch checker](verification/recheck.py) compares the full output of each program, adding the row labels for individual.txt. Some checks are finite experiments or numerical approximations. They do not by themselves establish the general statements.
+
 | Problem | Reproducible calculation | Output |
 |---|---|---|
 | A000224 | [C++ and GMP](certificates/prime_support.cpp) · [Python reference](certificates/repeated.py) | [9,869,974 Pell solutions](verification/prime-support.txt) · [Three factors in Python](verification/support-python.txt) |
 | A063880 | [Exact rational intervals](certificates/verify_63880.py) | [Cases](certificates/verify_63880.txt) |
 | A063880 | [Adaptive exponent intervals](certificates/adaptive_63880.py) | [Additional prime supports](certificates/adaptive_63880.txt) |
+| A063880 | [Fraction cross-check](certificates/cross_63880.py) | [Odd cases through five primes](certificates/cross_63880.txt) |
 | A063880 | [Core search](certificates/core_bound.py) | [Dynamic program](certificates/core_bound.txt) · [Closed formula](certificates/core_formula.txt) |
 | A120424 | [Block identities](certificates/check_half_fibonacci.py) | [Test log](certificates/half_fibonacci.log) |
 | A153330 | [Integer and rational checks](certificates/check_collatz_gaps.py) | [Finite record and exceptional pairs](certificates/collatz_gaps.log) |
@@ -61,6 +64,7 @@ g++ -std=c++17 -O3 -fsanitize=undefined prime_support.cpp -lgmpxx -lgmp -o /tmp/
 python3 repeated.py 3
 python3 verify_63880.py
 python3 adaptive_63880.py
+python3 cross_63880.py
 python3 core_bound.py 30
 python3 core_bound.py 30 --formula
 python3 check_half_fibonacci.py

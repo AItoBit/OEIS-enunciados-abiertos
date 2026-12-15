@@ -21,6 +21,30 @@ source=table("snapshot/indice-completo.csv")
 rows=table("progress.csv")
 assert len(rows)==len(source)==len(set(r['declaration'] for r in rows))==371
 assert len(set(s['archivo_lean'] for s in source))==228
+# Verify the joined run without repeating the expensive computations.
+finite=read("verification/finite-recheck.txt").splitlines()
+assert finite[0]=="Script | linked declarations | SHA-256 of reproduced output"
+assert finite[-1]=="19 programs matched the finite records for 371 declarations."
+assert len(finite)==21
+by_script={}
+for row in rows:
+    script=row["calculation"].rsplit("/",1)[1]
+    by_script.setdefault(script,[]).append(row)
+assert len(by_script)==19
+for line in finite[1:-1]:
+    name,count,expected_hash=line.split(" | ")
+    linked=by_script.pop(name)
+    assert len(linked)==int(count)>0
+    file,={r["output"].split("/blob/main/")[1].split("#")[0] for r in linked}
+    if file=="verification/individual.txt":
+        r,=linked
+        data="".join(s for s in read(file).splitlines(keepends=True)
+                     if s.startswith(r["row"]+" "))
+        assert data and hashlib.sha256(data.encode()).hexdigest()==expected_hash,name
+    else:
+        assert digest(file)==expected_hash,name
+assert not by_script
+print("19 finite output digests match the records linked from all 371 entries.")
 ledger=read("PROGRESS.md").splitlines()
 entry=[l for l in ledger if re.match(r'^\| \d+ \| ',l)]
 assert len(entry)==371
@@ -125,3 +149,16 @@ assert [(a,r) for a,r,_,_,_ in coverage]==(
 assert all(n>0 and splits>=0 and candidates>=0 for _,_,n,splits,candidates in coverage)
 assert 4096*2731**8==12674579186977095086774497447936
 print("A063880 coverage and terminal test counts agree.")
+
+small=read("verification/small-core.txt")
+for path in ["replay/SmallCore.lean.in","replay/small_core.py",
+             "Proofs/PrimitiveReduction.lean",".github/workflows/small-core.yml"]:
+    assert digest(path)+"  "+path in small,path
+assert "A063880 restricted results passed." in small
+assert "99625805de50deaeb2db791b7e503133364a9d5cc2c44e0ab3fe75edf3f01907 SmallCore.lean" in small
+assert rows[47]["status"]==rows[48]["status"]=="Partial result"
+for name in ["Replay.primitive_small","Replay.congruence_small"]:
+    assert f"#print axioms {name}" in read("replay/SmallCore.lean.in")
+    assert f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]" in small
+assert read("certificates/cross_63880.txt").splitlines()[-1]=="Odd support of size 5 excluded in 35653045 calls."
+print("The two restricted A063880 reports and source hashes match.")

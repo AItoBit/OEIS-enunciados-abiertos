@@ -6,6 +6,8 @@ The [single-file replay](run.py) accepted **18 proofs and 9 refutations** from [
 
 [Results with SHA-256 digests](results.tsv) · [Selected RESULT lines](compiler-records.txt) · [All 371 statements](../PROGRESS.md)
 
+The [two restricted A063880 results](SmallCore.md) use the same snapshot. They are partial and excluded from the complete count.
+
 ## Checked results
 
 The table below covers the 27 single-file replays. The [28th statement](Row276.md) was compiled separately from an open contribution. Each declaration links to the exact Lean source checked. Each contributor links to the corresponding Open Math Agents submission. The last column identifies the GitHub Actions job that produced the row. The individual records remain available in the repository after Actions logs expire.
