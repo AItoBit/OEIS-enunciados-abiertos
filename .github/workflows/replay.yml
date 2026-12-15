@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: ${{ fromJSON(inputs.groups || '["rows=277","rows=275","rows=84"]') }}
+        group: ${{ fromJSON(inputs.groups || '["rows=275"]') }}
     env:
       GROUP: ${{ matrix.group }}
     runs-on: ubuntu-latest

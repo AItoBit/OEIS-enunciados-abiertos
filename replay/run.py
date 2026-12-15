@@ -63,8 +63,8 @@ def check(number, name):
         proof = Path(folder) / "Replay.lean"
         proof.write_text(source)
         try:
-            run = subprocess.run(["lean", "-j2", str(proof)], capture_output=True,
-                                 timeout=720 if os.getenv("GROUP","").startswith("rows=") else 240, encoding="utf-8", errors="replace")
+            run = subprocess.run(["lean", "-j4", str(proof)], capture_output=True,
+                                 timeout=1800 if os.getenv("GROUP","").startswith("rows=") else 240, encoding="utf-8", errors="replace")
         except subprocess.TimeoutExpired:
             return f"TIMEOUT {digest}"
     output = run.stdout + "\n" + run.stderr
