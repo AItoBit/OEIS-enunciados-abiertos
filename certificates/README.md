@@ -47,3 +47,7 @@ c++ -std=c++17 -O3 -fopenmp verify_234360.cpp -lgmpxx -lgmp -o /tmp/oeis-gmp
 A finite calculation can disprove a universal claim or prove an existence statement by a witness. Passing an initial segment alone leaves every larger input untested. All references to row numbers use [the original CSV](../snapshot/indice-completo.csv), excluding its header.
 
 The [ledger](../PROGRESS.md) links each declaration to a script and the relevant output lines. Some rows share a computation. Floating-point estimates, interval experiments and probable-prime reports are exploratory. In row 346 the strict increase assertion runs before the output for rows 344 and 345.
+
+## Polygonal pairs
+
+Run `python3 -B encode.py` from this directory and compare the resulting file with [Exclusions.lean](../Proofs/Exclusions.lean) using `cmp Exclusions.lean ../Proofs/Exclusions.lean`. Each certificate encodes the failing sum and a proper divisor for every positive split. Lean checks the certificates against the upstream definitions. The [single-pair proof](../Proofs/PolygonalPairs.lean) isolates the last exclusion at 39.

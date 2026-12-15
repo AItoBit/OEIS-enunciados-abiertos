@@ -22,7 +22,7 @@ This project tracks 371 distinct declarations from 228 modules in the [12 Decemb
 | 127 | A period-360 covering excludes an odd distance to the next odd semiprime. | [Certificate](certificates/Semiprime.md) |
 | 153 | A Pell recurrence yields infinitely many polygonal orders with infinitely many exceptions. | [Written extension](certificates/PolygonalObstruction.md) |
 | 181 | A duplication argument gives the numerator congruence for primes congruent to 2 modulo 3. | [Written argument](certificates/A208425.md) |
-| 224 | Of 748 pairs, 717 fail by $n=39$. Sufficiency of the surviving 31 remains open here. | [Finite classification](certificates/polygonal_pairs.py) |
+| 224 | Lean proves the forward implication for all 748 pairs. The 717 excluded pairs fail by $n=39$. Sufficiency of the surviving 31 remains open here. | [Proof](Proofs/Exclusions.lean) · [Classification](certificates/polygonal_pairs.py) |
 | 275–277 | Independent compositeness tests for the three counterexamples by Dev Pratap Singh. | [GMP verifier](certificates/verify_234360.cpp) |
 | 343 | The triple $(18,38,18)$ fails at $822335$ and its multiples by powers of four. The base case uses exhaustive integer arithmetic. | [Descent](certificates/arguments.md) · [Base case](certificates/verify_261876.py) |
 

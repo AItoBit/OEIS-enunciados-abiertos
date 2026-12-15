@@ -1,5 +1,5 @@
-Selected compiler output from https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49479735791/job/152320028890
-Source revision 1df66942aff1eabe68b55ec44cab2fd4cfd8aced
+Selected compiler output from https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49482489499/job/152329158578
+Source revision a5b4f5d72a043265ad4814283da12bf20406f6bb
 Formal Conjectures base 91804c04e56b45f7b1a8c398737b9df77a3118d8
 Formal Conjectures PR https://github.com/google-deepmind/formal-conjectures/pull/10563
 Upstream build https://github.com/google-deepmind/formal-conjectures/actions/runs/49479438287
@@ -9,6 +9,9 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'OeisA34693.isBigO_iff_bddAbove_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 2e6b86b667c4a8cb1ed48460928cf825c0f98cf3798ce91dba69dcda68da9769  Proofs/Counterexample.lean
 'OeisA157237.not_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+86c274c4b68c5388c337c697575268cf2feb84326bd66565f343137036733904  Proofs/Exclusions.lean
+'OeisA228425.mem_of_splits_through_39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA228425.conjecture_5_only_if' depends on axioms: [propext, Classical.choice, Quot.sound]
 a383723659762dcc014fd1bf6139adc74a4589b8d284057af0cbad29183f7bc5  Proofs/FourSquareDescent.lean
 'OeisA261876.hasRepresentation18_four_mul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA261876.failure18_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -20,5 +23,5 @@ fa57fafa1463c57693d7c1bab74c5077239e0e3ca2ec592bf0b3d332dd7e7ff7  Proofs/PrimePa
 'OeisA237348.twin_primes_of_eventual_shifted_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 d71398a2a324c2fd38aeeae2727f4557434eeac1e826792231b9cef046acc4e9  Proofs/Ruler.lean
 'OeisA3022.a_29_le_623' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [9211/9211] Built FormalConjectures.OEIS.«157237» (4.7s)
+✔ [9211/9211] Built FormalConjectures.OEIS.«157237» (3.7s)
 'OeisA157237.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
