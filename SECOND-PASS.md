@@ -2,7 +2,7 @@
 
 15 December 2026 · [All 371 statements](PROGRESS.md) · [Verification of full statements](replay/README.md)
 
-[Row 275](replay/README.md#scope-of-the-replay) now has a complete Lean replay of the refutation at $n=4722$. This brings the replay count to 27, including 18 proofs and 9 refutations. The counterexample was already known.
+[Row 275](replay/README.md#scope-of-the-replay) now has a complete Lean replay of the refutation at $n=4722$. [Row 276](replay/Row276.md) also passed the full Lean check at $n=7588$. This brings the replay count to 28, including 18 proofs and 10 refutations. Both counterexamples were already known.
 
 The second pass focuses on ten more statements where a structural argument can improve on the initial computation. The complete results in the replay table are counted separately. No partial statement below is counted as a complete Lean solution to the original conjecture.
 
@@ -20,7 +20,7 @@ The second pass focuses on ten more statements where a structural argument can i
 
 ## What Lean checked
 
-[Build and axiom checks](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49492450228) · [All local proof modules](Proofs/)
+[Build and axiom checks](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49493724222) · [All local proof modules](Proofs/)
 
 The [compiler record](verification/lean.txt) includes the SHA-256 digest of each source and the transitive axiom reports. The second pass adds 11 modules with 27 named checks, including two explicit type comparisons. These counts measure proof work, not additional complete conjectures. All 18 local modules use Lean 4.34.1 with [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/91804c04e56b45f7b1a8c398737b9df77a3118d8) and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) pinned.
 

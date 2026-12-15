@@ -1,0 +1,102 @@
+name: Reassemble the A234360 third refutation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intervals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6]
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9c07ad104a66d835e6318480010d5c17f940adec
+          path: fc
+          persist-credentials: false
+      - name: Fetch and verify the external proof, then generate the Lean modules
+        working-directory: fc
+        run: |
+          cmp FormalConjectures/OEIS/234360.lean ../snapshot/FormalConjectures/OEIS/234360.lean
+          curl --retry 7 -fsSL 'https://raw.githubusercontent.com/DomTheDeveloper/open-math-agents/267598e550bec68532650b2d9d3f0889fb184a9f/proofs/OeisA234360.conjecture_3.lean' -o proof.txt
+          python3 ../replay/partition.py proof.txt
+          sha256sum SunProofBase.lean Interval?.lean Reassemble.lean
+      - name: Install elan
+        run: |
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the snapshot module and shared lemmas
+        working-directory: fc
+        run: |
+          lake env lean --version
+          lake exe cache get
+          lake build 'FormalConjectures.OEIS.«234360»'
+          lake env lean -o .lake/build/lib/lean/SunProofBase.olean SunProofBase.lean
+      - name: Compile the assigned intervals
+        working-directory: fc
+        run: |
+          lake env lean -j3 -o "Interval$LANE.olean" "Interval$LANE.lean"
+          sha256sum "Interval$LANE.olean"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interval-${{ matrix.lane }}
+          path: fc/Interval${{ matrix.lane }}.olean
+          if-no-files-found: error
+          retention-days: 2
+  assemble:
+    needs: intervals
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9c07ad104a66d835e6318480010d5c17f940adec
+          path: fc
+          persist-credentials: false
+      - name: Fetch and verify the external proof, then generate the Lean modules
+        working-directory: fc
+        run: |
+          cmp FormalConjectures/OEIS/234360.lean ../snapshot/FormalConjectures/OEIS/234360.lean
+          curl --retry 7 -fsSL 'https://raw.githubusercontent.com/DomTheDeveloper/open-math-agents/267598e550bec68532650b2d9d3f0889fb184a9f/proofs/OeisA234360.conjecture_3.lean' -o proof.txt
+          python3 ../replay/partition.py proof.txt
+          sha256sum SunProofBase.lean Interval?.lean Reassemble.lean
+      - name: Install elan
+        run: |
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the snapshot module and shared lemmas
+        working-directory: fc
+        run: |
+          lake env lean --version
+          lake exe cache get
+          lake build 'FormalConjectures.OEIS.«234360»'
+          lake env lean -o .lake/build/lib/lean/SunProofBase.olean SunProofBase.lean
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: interval-*
+          path: fc
+          merge-multiple: true
+      - name: Reassemble and check the negation against the original type
+        working-directory: fc
+        run: |
+          set -o pipefail
+          sha256sum Interval?.olean
+          cp Interval?.olean .lake/build/lib/lean/
+          lake env lean Reassemble.lean | tee final.log
+          python3 ../scripts/audit.py Reassemble.lean final.log
+          grep -F "'Replay.check276' depends on axioms:" final.log

@@ -1,11 +1,11 @@
-Selected compiler output from https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49492450228/job/152362178073
-Source revision 6de564ae92a693687dbb2aa45d2713caa2e1fbcd
+Selected compiler output from https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49493724222/job/152366411062
+Source revision e271998d9401d2491f626a522048931f6edfa4c9
 Formal Conjectures base 91804c04e56b45f7b1a8c398737b9df77a3118d8
 Formal Conjectures PR https://github.com/google-deepmind/formal-conjectures/pull/10563
 Upstream build https://github.com/google-deepmind/formal-conjectures/actions/runs/49479438287
 Both builds succeeded. The two A157237 names certify the same refutation.
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-✔ [9220/9222] Built FormalConjectures.OEIS.«157237» (7.6s)
+✔ [9221/9222] Built FormalConjectures.OEIS.«157237» (5.6s)
 8d90da1ab5166edabe59915ab61cd3a528827adbc7f292ae973e6d817b9c2aa3  Proofs/Bounds.lean
 'OeisA34693.isBigO_iff_bddAbove_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 2a3afd11ccf1b016b1fcf40dcdf7983482623d2c6b4e0b5b9e7d07cd9449b171  Proofs/CollatzBoth.lean
@@ -62,5 +62,5 @@ a9c24b6081ce8d6a0140809c033618c5c49ed9348cd51669fdf5ea9bf28343aa  Proofs/Squaref
 'OeisA245211.fullWeight_prime_pow_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA245211.prime_pow_dvd_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA245211.not_fixed_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [9211/9211] Built FormalConjectures.OEIS.«157237» (5.0s)
+✔ [9211/9211] Built FormalConjectures.OEIS.«157237» (4.3s)
 'OeisA157237.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]

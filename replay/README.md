@@ -1,12 +1,14 @@
 # Lean results for the supplied snapshot
 
-The [replay](run.py) accepted **18 proofs and 9 refutations** from [Open Math Agents](https://github.com/lefttosolve2/open-math-agents/tree/80923aae55844ff7b63c78eaec6ea74f63ca0f70/proofs). Each result here refers to a different statement. Attribution identifies the source of the Lean file or port. Mathematical priority may belong to other authors.
+**28 distinct results reproduced here, 18 proofs and 10 refutations.** The [separate compilation for row 276](Row276.md) is included in this count.
+
+The [single-file replay](run.py) accepted **18 proofs and 9 refutations** from [Open Math Agents](https://github.com/lefttosolve2/open-math-agents/tree/80923aae55844ff7b63c78eaec6ea74f63ca0f70/proofs). Each result here refers to a different statement. Attribution identifies the source of the Lean file or port. Mathematical priority may belong to other authors.
 
 [Results with SHA-256 digests](results.tsv) · [Selected RESULT lines](compiler-records.txt) · [All 371 statements](../PROGRESS.md)
 
 ## Checked results
 
-Each declaration links to the exact Lean source checked. Each contributor links to the corresponding Open Math Agents submission. The last column identifies the GitHub Actions job that produced the row. The individual records remain available in the repository after Actions logs expire.
+The table below covers the 27 single-file replays. The [28th statement](Row276.md) was compiled separately from an open contribution. Each declaration links to the exact Lean source checked. Each contributor links to the corresponding Open Math Agents submission. The last column identifies the GitHub Actions job that produced the row. The individual records remain available in the repository after Actions logs expire.
 
 | Row | Statement and source | Outcome | Source credit | Job |
 |---:|---|---|---|---|
@@ -45,7 +47,7 @@ The workflow checks the imported problem files byte for byte against the [archiv
 The [initial run](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49479976260) allowed 240 seconds per source. Two files were initially screened out for a mention of native evaluation in a comment describing its absence. The [first retry](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49481329424) ignored that exact sentence during screening only, and the [second retry](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49482319864) completed the other slow rows. Individual retries allowed 720 seconds. The external source files were unchanged.
 
 - Row 147 uses TheWaler's counterexample. An independent, shorter [proof](../Proofs/Counterexample.lean) is also checked with Lean 4.34.1. [Formal Conjectures PR #10563](https://github.com/google-deepmind/formal-conjectures/pull/10563) uses this short certificate.
-- Row 275 needed [a longer run](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49485395493/job/152338735930). The [retry revision](https://github.com/AItoBit/OEIS-enunciados-abiertos/commit/d7dba8bd1f68058316bf53a5991ba6d3ed771484) used four Lean workers and allowed 1800 seconds. The source digest matched the previous attempt. Compilation took about 955 seconds. Row 276 was outside the 27-file replay. [Dev Pratap Singh's separate project](https://github.com/DevSingh05/oeis-a234360/blob/2dd137006c176c1b8780f50452e9a102f695d80c/OeisA234360/Main.lean) has an [accepted external receipt](https://isitsolved.com/lean/receipts/d0d38bb1bf4c) covering rows 275, 276 and 277. We independently checked all 16,305 eligible indices by [integer arithmetic](../verification/totients.txt). Rows 275 and 277 are among the 27 successes above.
+- Row 275 needed [a longer run](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49485395493/job/152338735930). The [retry revision](https://github.com/AItoBit/OEIS-enunciados-abiertos/commit/d7dba8bd1f68058316bf53a5991ba6d3ed771484) used four Lean workers and allowed 1800 seconds. The source digest matched the previous attempt. Compilation took about 955 seconds. Row 276 was [checked separately](Row276.md). [Dev Pratap Singh's separate project](https://github.com/DevSingh05/oeis-a234360/blob/2dd137006c176c1b8780f50452e9a102f695d80c/OeisA234360/Main.lean) has an [accepted external receipt](https://isitsolved.com/lean/receipts/d0d38bb1bf4c) covering rows 275, 276 and 277. We independently checked all 16,305 eligible indices by [integer arithmetic](../verification/totients.txt). Rows 275 and 277 are among the 27 successes above.
 - The earlier [Palomar record](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000074&version=1) for the two shifts in rows 234 and 235 is separate from the files checked here. The project makes no claim to authorship of external results.
 
 ## Reproduction

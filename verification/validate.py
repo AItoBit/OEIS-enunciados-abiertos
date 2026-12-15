@@ -1,5 +1,6 @@
 """Audit ledger coverage, links, SHA-256 digests and classification against raw reports."""
 from pathlib import Path
+import json
 import csv
 import hashlib
 import re
@@ -33,7 +34,24 @@ for proof in proofs:
         assert "'"+name+"' depends on axioms:" in report,name
 for axioms in re.findall(r"depends on axioms: \[(.*?)\]",report):
     assert set(axioms.split(", "))<= {"propext","Classical.choice","Quot.sound"}
-expected={147:"Verified refutation"}
+extra=json.loads(read("replay/row276.json"))
+assert extra["target"]==rows[275]["declaration"]=="OeisA234360.conjecture_3"
+assert extra["sha256"] in read("replay/partition.py")
+assert len(extra["jobs"])==8 and all(j["outcome"]=="success" for j in extra["jobs"])
+assert {j["name"] for j in extra["jobs"]}=={"assemble"}|{f"intervals ({i})" for i in range(7)}
+assert extra["axioms"].startswith("'Replay.check276' depends on axioms:")
+assert set(extra["axioms"].split("[")[-1].rstrip("]").split(", "))=={"propext","Quot.sound","Classical.choice"}
+assert rows[275]["replay"]=="DISPROOF"
+jobs=extra["jobs"]
+artifacts=sorted(line for j in jobs if j["name"]!="assemble" for line in j["objects"])
+assembled=sorted(next(j["objects"] for j in jobs if j["name"]=="assemble"))
+assert artifacts==assembled and len(assembled)==7
+assert all(re.fullmatch(r"[a-f0-9]{64}  Interval[0-6]\.olean",line) for line in artifacts)
+assert len({line.split()[1] for line in artifacts})==7
+assert len(extra["inputs"])==9
+assert extra["external"]==rows[275]["external_lean"]
+assert extra["sha256"] in read("replay/Row276.md")
+expected={147:"Verified refutation",276:"Verified refutation"}
 if (root/'replay/results.tsv').is_file():
     results=table('replay/results.tsv','\t')
     assert len(results)==len(set(x['row'] for x in results))==27
@@ -82,5 +100,5 @@ if (root/'replay/results.tsv').is_file():
         assert line.split()==['RESULT',item['row'],item['declaration'],item['status'],item['sha256']]+item['detail'].split()
         assert ('/runs/'+item['run']+'/job/'+item['job']) in read('replay/README.md')
     assert Counter(item['status'] for item in results)=={'SOLUTION':18,'DISPROOF':9}
-    assert len(expected)==27
-    print('27 distinct complete results verified against the recorded compiler lines.')
+    assert len(expected)==28
+    print('28 complete results, including the 7-module verification of row 276.')
