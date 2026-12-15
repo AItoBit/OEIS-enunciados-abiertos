@@ -1,10 +1,10 @@
 """Check the GCD certificate for TheWaler's A157237 counterexample."""
-from math import gcd
+from math import gcd, prod
 from pathlib import Path
 import re
 
 proof = (Path(__file__).resolve().parents[1] / "Proofs/Counterexample.lean").read_text()
-D = int(re.search(r"let D : ℕ :=\s+(\d+)", proof)[1])
+D = prod(map(int, re.findall(r"\d+", proof.split("let D : ℕ :=")[1].split("have cert")[0])))
 n = 333811606269876
 N = 2*n - 1
 assert n > 59586 and 2**50 >= N and 11*2**46 >= N

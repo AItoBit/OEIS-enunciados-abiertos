@@ -16,9 +16,12 @@ root="$PWD"
 cd .upstream
 lake env lean --version
 lake exe cache get
-lake --wfail build 'FormalConjectures.OEIS.«228425»'
+lake --wfail build 'FormalConjectures.OEIS.«228425»' 'FormalConjectures.OEIS.«157237»' \
+  'FormalConjectures.OEIS.«34693»'
+failed=0
 for proof in "$root"/Proofs/*.lean; do
   sha256sum "$proof"
-  lake env lean -DwarningAsError=true "$proof" | tee "$root/audit.log"
-  python3 "$root/scripts/audit.py" "$proof" "$root/audit.log"
+  lake env lean -DwarningAsError=true "$proof" | tee "$root/audit.log" || { failed=1; continue; }
+  python3 "$root/scripts/audit.py" "$proof" "$root/audit.log" || failed=1
 done
+exit "$failed"
