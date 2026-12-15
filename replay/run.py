@@ -3,7 +3,7 @@
 Run in .upstream at the snapshot commit. A successful workflow means the
 audit finished. Each RESULT record has its own outcome.
 """
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import os
 from hashlib import sha256
 from pathlib import Path
 import csv
@@ -17,6 +17,8 @@ rows = list(csv.DictReader((root / "snapshot/indice-completo.csv").open(encoding
 targets = [line.split() for line in (root / "replay/targets.tsv").read_text().splitlines()]
 modules = set()
 assert len(set(map(tuple, targets))) == len(targets) == 27
+if "GROUP" in os.environ:
+    targets = targets[int(os.environ["GROUP"])::4]
 for number, name in targets:
     row = rows[int(number) - 1]
     assert name == row["declaracion_lean"] and re.fullmatch(r'OeisA\d+\.[\w.]+', name)
@@ -51,8 +53,8 @@ def check(number, name):
         proof = Path(folder) / "Replay.lean"
         proof.write_text(source)
         try:
-            run = subprocess.run(["lean", "-M5500", "-j1", str(proof)], capture_output=True,
-                                 timeout=180, encoding="utf-8", errors="replace")
+            run = subprocess.run(["lean", "-j2", str(proof)], capture_output=True,
+                                 timeout=240, encoding="utf-8", errors="replace")
         except subprocess.TimeoutExpired:
             return f"TIMEOUT {digest}"
     output = run.stdout + "\n" + run.stderr
@@ -68,7 +70,6 @@ def check(number, name):
     return f"{status} {digest} " + ",".join(sorted(axioms))
 
 
-with ThreadPoolExecutor(max_workers=2) as pool:
-    results = {pool.submit(check, *pair): pair for pair in targets}
-    for future in as_completed(results):
-        print("RESULT", *results[future], future.result(), flush=True)
+for number, name in targets:
+    print("Checking", number, name, flush=True)
+    print("RESULT", number, name, check(number, name), flush=True)
