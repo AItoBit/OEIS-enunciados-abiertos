@@ -1,7 +1,37 @@
 # OEIS in Lean 4
 
-This repository tracks 371 declarations in 228 OEIS modules from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/9c07ad104a66d835e6318480010d5c17f940adec). The [original index](snapshot/INDICE.md) records the source version from 12 December 2026.
+[**All 371 declarations**](PROGRESS.md) · [CSV](progress.csv) · [Original index](snapshot/INDICE.md) · [Lean checks](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/workflows/lean.yml)
 
-The archived modules include conjecture placeholders. Only separately checked proofs count toward the research results. See the [source notes](snapshot/README.md) for the three previously identified refutations of A234360 by Dev Singh.
+This project tracks 371 distinct declarations from 228 modules in the [12 December 2026 snapshot of Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/OEIS). Each row links to the statement, gives a mathematical observation or a remaining obstacle and records related work where available.
 
-The upstream files retain their original notices and [Apache 2.0 license](LICENSE).
+## A157237
+
+[Formal Conjectures PR #10563](https://github.com/google-deepmind/formal-conjectures/pull/10563) refutes the proposed list of zeros using [TheWaler's counterexample](https://lefttosolve.com/p/OeisA157237.conjecture). At $n=333811606269876$ the target is $667623212539751$. Bounding the exponents leaves 2,205 pairs. Exactly 549 have a positive remainder congruent to 1 modulo 6. One product gives a proper common divisor with each such remainder.
+
+[Standalone Lean proof](Proofs/Counterexample.lean) · [Proposed module](upstream/157237.lean) · [Axiom report](verification/lean.txt) · [Arithmetic check](certificates/verify_157237.py)
+
+## Selected results
+
+| Row | What the argument establishes | Evidence |
+| ---: | --- | --- |
+| 13 | A 29-mark Golomb ruler of length 623 and an elementary lower bound of 576. Optimality is unresolved here. | [Marks and argument](certificates/Results.md) |
+| 27–28 | The proposed big-O estimate is equivalent to boundedness of the ratio. This leaves the choice of direction open. | [Lean equivalence](Proofs/Bounds.lean) |
+| 55 | A sieve argument refutes the lower bound on prime entries. | [Written argument](certificates/A069004.md) |
+| 84 | The prime-gap score is positive at index 261150. | [Two sieves](certificates/score.py) |
+| 114 | The harmonic-number quotient misses 81. | [Written argument](certificates/HarmonicObstruction.md) |
+| 127 | A period-360 covering excludes an odd distance to the next odd semiprime. | [Certificate](certificates/Semiprime.md) |
+| 153 | A Pell recurrence yields infinitely many polygonal orders with infinitely many exceptions. | [Written extension](certificates/PolygonalObstruction.md) |
+| 181 | A duplication argument gives the numerator congruence for primes congruent to 2 modulo 3. | [Written argument](certificates/A208425.md) |
+| 224 | Of 748 pairs, 717 fail by $n=39$. Sufficiency of the surviving 31 remains open here. | [Finite classification](certificates/polygonal_pairs.py) |
+| 275–277 | Independent compositeness tests for the three counterexamples by Dev Pratap Singh. | [GMP verifier](certificates/verify_234360.cpp) |
+| 343 | The triple $(18,38,18)$ fails at $822335$ and its multiples by powers of four. The base case uses exhaustive integer arithmetic. | [Descent](certificates/arguments.md) · [Base case](certificates/verify_261876.py) |
+
+See the [mathematical review](certificates/review.md) for dependencies and limitations. Several results were known. The notes identify the prior work used. This project uses AI-assisted research and formalization.
+
+## Reproducing the checks
+
+- With Git, elan and Python available, run `bash scripts/check.sh` at the repository root. It builds the relevant modules at [the pinned upstream revision](https://github.com/google-deepmind/formal-conjectures/commit/91804c04e56b45f7b1a8c398737b9df77a3118d8), tests each independent proof and rebuilds the proposed A157237 module. The axiom audit allows only `propext`, `Classical.choice` and `Quot.sound`.
+- The [external replay](.github/workflows/replay.yml) uses the **original** snapshot. It compares the bytes of the imported target modules, compiles [pinned third-party proofs](https://github.com/lefttosolve2/open-math-agents/tree/80923aae55844ff7b63c78eaec6ea74f63ca0f70/proofs) individually and checks the type and transitive axioms of a wrapper for each result. A successful audit job merely means that the audit finished. Each row has its own outcome.
+- The [calculation directory](certificates/) contains independent checks. Run the Python scripts with Python 3.11 and SymPy 1.14, with assertions enabled. Use a C++17 compiler and GMP for the compositeness checks. Numerical searches over bounded intervals leave all larger inputs undecided unless the accompanying argument proves a reduction.
+
+The [archived modules](snapshot/FormalConjectures/OEIS) include original conjecture placeholders. They are excluded from the count of verified results. Upstream files retain their original notices and [Apache 2.0 license](LICENSE).

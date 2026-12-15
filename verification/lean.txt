@@ -1,0 +1,9 @@
+Selected lines from https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49478329218/job/152315319685
+Source revision 6095ea759f856e94dad15d024cb1c82eeab10cb3
+Formal Conjectures base 91804c04e56b45f7b1a8c398737b9df77a3118d8
+The following modules passed individually. The combined job failed on a separate polygonal test.
+2026-12-15T06:20:53.7850016Z Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+2026-12-15T06:25:15.9430865Z 'OeisA34693.isBigO_iff_bddAbove_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-15T06:25:22.8228630Z 'OeisA157237.not_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-15T06:25:39.6843863Z ✔ [9211/9211] Built FormalConjectures.OEIS.«157237» (5.8s)
+2026-12-15T06:25:45.1861085Z 'OeisA157237.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
