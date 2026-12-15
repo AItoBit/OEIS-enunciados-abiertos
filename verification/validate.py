@@ -80,6 +80,6 @@ if (root/'replay/results.tsv').is_file():
         assert source_map[item['row']]==item['declaration']
         assert line.split()==['RESULT',item['row'],item['declaration'],item['status'],item['sha256']]+item['detail'].split()
         assert ('/runs/'+item['run']+'/job/'+item['job']) in read('replay/README.md')
-    assert Counter(item['status'] for item in results)=={'SOLUTION':18,'DISPROOF':8,'TIMEOUT':1}
-    assert len(expected)==26
-    print('26 distinct complete results verified against the recorded compiler lines.')
+    assert Counter(item['status'] for item in results)=={'SOLUTION':18,'DISPROOF':9}
+    assert len(expected)==27
+    print('27 distinct complete results verified against the recorded compiler lines.')
