@@ -35,12 +35,12 @@ theorem not_conjecture : ¬ ∀ n : ℕ, 0 < n →
   intro h
   have hz : a 333811606269876 = 0 := by
     unfold a
-    rw [if_neg (by decide)]
+    rw [ite_eq_right (by decide)]
     apply Finset.sum_eq_zero
     intro x hx
     apply Finset.sum_eq_zero
     intro y hy
-    apply if_neg
+    apply ite_eq_right
     rintro ⟨hlt, hp, hr⟩
     change 2 ^ x + 11 * 2 ^ y < 667623212539751 at hlt
     have hx' : x < 50 := by
@@ -50,7 +50,8 @@ theorem not_conjecture : ¬ ∀ n : ℕ, 0 < n →
     have hy' : y < 46 := by
       by_contra! hge
       have := Nat.pow_le_pow_right (by decide : 0 < 2) hge
-      omega
+      exact (not_le_of_gt hlt) (le_trans (by decide : 667623212539751 ≤ 11 * 2 ^ 46)
+        (le_trans (Nat.mul_le_mul_left 11 this) (Nat.le_add_left _ _)))
     obtain ⟨h₁, h₂⟩ := cert ⟨x, hx'⟩ ⟨y, hy'⟩ (Finset.mem_Icc.mp hx).1
       (Finset.mem_Icc.mp hy).1 hr
     exact (hp.eq_one_or_self_of_dvd _ (Nat.gcd_dvd_left _ D)).elim h₁.ne' h₂.ne

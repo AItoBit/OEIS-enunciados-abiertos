@@ -24,4 +24,12 @@ for proof in "$root"/Proofs/*.lean; do
   lake env lean -DwarningAsError=true "$proof" | tee "$root/audit.log" || { failed=1; continue; }
   python3 "$root/scripts/audit.py" "$proof" "$root/audit.log" || failed=1
 done
+target=FormalConjectures/OEIS/157237.lean
+trap 'git restore -- "$target"' EXIT
+cp "$root/upstream/157237.lean" "$target"
+lake --wfail build 'FormalConjectures.OEIS.«157237»'
+printf 'import FormalConjectures.OEIS.«157237»\n#print axioms OeisA157237.conjecture\n' > "$root/Check.lean"
+lake env lean "$root/Check.lean" | tee "$root/audit.log"
+python3 "$root/scripts/audit.py" "$root/Check.lean" "$root/audit.log"
+rm "$root/Check.lean"
 exit "$failed"
