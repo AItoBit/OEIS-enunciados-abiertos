@@ -92,8 +92,11 @@ theorem conjecture_2_prime_pattern (k : ℕ) (hk : 3 ≤ k)
   have h31 : ¬ 3 ∣ k + 2 := fun hd => noProperFactor h3 3 (by decide) (by omega) hd
   have h32 : ¬ 3 ∣ 7 * k - 2 := fun hd => noProperFactor h6 3 (by decide) (by omega) hd
   refine ⟨?_, h3, h6, atFour k hk ho (h 4 (by decide)), atFive k hk (h 5 (by decide))⟩
-  have : k % 3 = 0 := by omega
-  omega
+  have hh : k % 6 = 1 ∨ k % 6 = 3 ∨ k % 6 = 5 := by omega
+  rcases hh with h1 | h3' | h5
+  · exact (h31 ⟨2 * (k / 6) + 1, by omega⟩).elim
+  · exact h3'
+  · exact (h32 ⟨14 * (k / 6) + 11, by omega⟩).elim
 
 end OeisA228425
 

@@ -26,6 +26,7 @@ private lemma g_lower (n : ℕ) : 2 ≤ g (n + 1) ∧ 2 ≤ g (n + 2) := by
   | succ n ih =>
     refine ⟨ih.2, ?_⟩
     rw [g_step (n + 1)]
+    change 2 ≤ f (g (n + 2) + g (n + 1))
     unfold f
     split <;> omega
 
@@ -54,6 +55,8 @@ private lemma unit_iff {n : ℕ} (hn : 2 ≤ n) :
   have h₂ : a (j + 4) = g (j + 3) + g (j + 2) := rfl
   have h₃ : g (j + 3) = f (a (j + 3)) := rfl
   unfold gap
+  change (a (j + 4) = a (j + 3) + 1 ∨ a (j + 3) = a (j + 4) + 1) ↔
+    (g (j + 3) - g (j + 2)) + (g (j + 2) - g (j + 3)) = 1
   unfold f at h₃
   split at h₃ <;> omega
 
