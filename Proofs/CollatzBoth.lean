@@ -27,14 +27,14 @@ private lemma first_hit {n t : ℕ} (hn : n ≠ 0) (ht : (collatzStep^[t]) n = 1
     intro k hk
     exact le_of_not_gt (fun hlt => hmin ⟨k, hlt⟩ hk)
   have he : ∃ k : ℕ, (collatzStep^[k]) n = 1 := ⟨t, ht⟩
-  rw [collatzSteps, if_neg hn, if_pos he, h.csInf_eq]
+  rw [collatzSteps, ite_eq_right hn, ite_eq_left he, h.csInf_eq]
 
 private lemma at_five : a 5 = some 3 := by
   have h5 : collatzSteps 5 = some 5 :=
     first_hit (n := 5) (t := 5) (by decide) rfl (by decide +kernel)
   have h6 : collatzSteps 6 = some 8 :=
     first_hit (n := 6) (t := 8) (by decide) rfl (by decide +kernel)
-  rw [a, if_neg (by decide), show 5 + 1 = (6 : ℕ) by decide, h6, h5]
+  rw [a, ite_eq_right (by decide), show 5 + 1 = (6 : ℕ) by decide, h6, h5]
   rfl
 
 private lemma at_eight : a 8 = some 16 := by
@@ -42,7 +42,7 @@ private lemma at_eight : a 8 = some 16 := by
     first_hit (n := 8) (t := 3) (by decide) rfl (by decide +kernel)
   have h9 : collatzSteps 9 = some 19 :=
     first_hit (n := 9) (t := 19) (by decide) rfl (by decide +kernel)
-  rw [a, if_neg (by decide), show 8 + 1 = (9 : ℕ) by decide, h9, h8]
+  rw [a, ite_eq_right (by decide), show 8 + 1 = (9 : ℕ) by decide, h9, h8]
   rfl
 
 private lemma large (k : ℕ) (hk : 28 ≤ k) : ∃ x y : ℕ, k = 5 * x + 8 * y := by
@@ -106,7 +106,7 @@ theorem conjecture2_of_adjacent (hb : AdjacentBound) :
   refine ⟨?_, ?_, ?_, ?_⟩
   all_goals
     ext n
-    simp only [indices, Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+    simp only [indices, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
     constructor
     · rintro ⟨hn, ha⟩
       have h := classify hb hn ha

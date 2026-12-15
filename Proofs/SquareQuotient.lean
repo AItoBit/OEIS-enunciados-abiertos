@@ -37,7 +37,7 @@ theorem modulus_le_square_count {n : ℕ} (hn : 1 < n) (ho : n % 2 = 1) :
       exact (Nat.ModEq.cancel_left_of_coprime hc he).eq_of_lt_of_lt
         (mem_range.mp hi) (mem_range.mp hj)
   rw [card_range, card_product] at ht
-  rw [a, if_neg hp.ne', pow_two]
+  rw [a, ite_eq_right hp.ne', pow_two]
   exact ht
 
 /-- A square quotient strictly above 4 is impossible, with no bound on n. -/
