@@ -1,0 +1,67 @@
+91 no primes through 300
+93 k= 2894219
+94 no primes through 14
+95 n ≤ 20000
+96 b ≤ 100000
+97 n ≤ 50000
+100 no collisions through value 10^12
+101 squares through n=50000 [3, 6, 4072]
+103 no primes through 1000
+104 verified 24 residue classes
+105 digit sums at 12..17 [5624, 11120, 22166, 44222, 88262, 176180]
+106 exact rational check through 2000
+107 excluded other witnesses through n=200
+108 first missing among n≤1000000 328
+109 probable prime 2
+109 probable prime 3
+109 probable prime 4
+110 zeros through n=20000 [1, 6, 30, 54]
+111/112 zeros through n=20000 [1, 2, 3]
+113 missing through 20000 [1, 2, 3, 4, 5, 6, 7, 9, 11]
+114 27-divisible indices ≤80 [66, 67, 68]
+116 first missing even through n=50000 90
+117 falls for 2≤n≤100000 370
+119 2 5
+120 n=2..50 radius n^3
+121 122 no new primes or squares through 60
+124 no new primes through 14
+125 proper prime power pairs through 10^12 [25]
+126 semiprimes 2^n+1 through n=55 [3, 5, 6, 7, 11, 12, 13, 17, 19, 20, 23, 28, 31, 32, 40, 43]
+129 both irreducible through 20
+130 numerator denominator at n=5 17075 9592
+131 no primes through 1500 after 431
+132 positive and negative through 25000 11351 13649
+133 verified to 100000
+139 nonnegative through 100000
+140 2 2
+140 3 1
+140 4 3
+140 5 4
+140 6 8
+140 7 18
+140 8 23
+140 9 44
+140 10 73
+140 11 142
+140 12 277
+140 13 484
+140 14 871
+140 15 1644
+140 16 3060
+140 17 5851
+143 144 145 146 [45022, 1, 1, 1, 2, 701, 588] [-26, -23, -21, -18, -13, -8, -5, 0, 1, 3, 5, 6, 8, 13, 16, 18, 21, 23, 26]
+148 examples k=3..14
+149 missing through 5000 set()
+151 first missing multiplicity 63
+150 152 3≤m≤35, 0≤n≤5000
+154 records through 1000000 [2, 3, 7, 13, 43, 139, 313, 661, 1321, 2659, 5419, 10891, 22039, 44383, 88801, 177841, 355723, 713833]
+156 157 158 ratios for n=1..500 45 0 90
+161 first missing through 1000000 8756
+162 163 164 top three frequencies and primes through 100000 [(72, 3572), (24, 3552), (120, 3450)] [2, 7, 11, 13, 29]
+167 through 1000
+168 missing through 10000 {226, 211, 541, 701}
+171 172 173 checked through 2000
+174 exact through 200 [3, 5, 8, 9, 11, 27, 29, 35, 59]
+175/176 base 2 through 60
+177/178 base 3 through 39
+179 prime candidate 3 13
