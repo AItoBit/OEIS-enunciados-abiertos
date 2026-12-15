@@ -21,8 +21,8 @@ private lemma gap_zero (p : ℕ) : gap p 0 = 0 := by
 private lemma formula {p : ℕ} (hp : p.Prime) (k : ℕ) :
     gap p k = (p : ℤ)^k * (k+1 : ℤ) - (∑ i ∈ range k, (p : ℤ)^i * (i+1 : ℤ))
       - ∑ i ∈ range (k+1), (p : ℤ)^i := by
-  rw [gap, a, Nat.sum_properDivisors_prime_pow hp, sigma_one_apply_prime_pow hp]
-  simp only [← sigma_zero_apply, sigma_zero_apply_prime_pow hp, Nat.cast_add, Nat.cast_one,
+  rw [gap, a, Nat.properDivisors_prime_pow hp, Finset.sum_map, sigma_one_apply_prime_pow hp]
+  simp only [Function.Embedding.coeFn_mk, ← sigma_zero_apply, sigma_zero_apply_prime_pow hp, Nat.cast_add, Nat.cast_one,
     Nat.cast_pow, Nat.cast_sum]
 
 /-- The increment is nonnegative, and is positive away from the prime 2. -/
