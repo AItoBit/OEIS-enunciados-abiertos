@@ -72,3 +72,14 @@ for doc in root.rglob('*.md'):
         assert (doc.parent/href.split('#')[0]).exists(),(doc,href)
 print('371 distinct declarations in 228 modules. Statement links and proof digests checked.')
 print(dict(Counter(r['status'] for r in rows)))
+if (root/'replay/results.tsv').is_file():
+    source_map=dict(line.split() for line in read('replay/targets.tsv').splitlines())
+    records=read('replay/compiler-records.txt').splitlines()
+    assert len(records)==len(source_map)==len(results)
+    for item,line in zip(results,records):
+        assert source_map[item['row']]==item['declaration']
+        assert line.split()==['RESULT',item['row'],item['declaration'],item['status'],item['sha256']]+item['detail'].split()
+        assert ('/runs/'+item['run']+'/job/'+item['job']) in read('replay/README.md')
+    assert Counter(item['status'] for item in results)=={'SOLUTION':18,'DISPROOF':8,'TIMEOUT':1}
+    assert len(expected)==26
+    print('26 distinct complete results verified against the recorded compiler lines.')

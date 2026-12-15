@@ -4,6 +4,14 @@
 
 This project tracks 371 distinct declarations from 228 modules in the [12 December 2026 snapshot of Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/OEIS). Each row links to the statement, gives a mathematical observation or a remaining obstacle and records related work where available.
 
+## Results as of 15 December 2026
+
+**26 of 371 statements have a complete Lean result reproduced here.** There are 18 proofs and 8 refutations. These are [individually checked third-party formalizations](replay/README.md) with credit, source revisions, file hashes and build logs. Our shorter proof for row 147 settles the same statement and is counted once. The [seven local proof files](Proofs/) also contain partial results, which do not add to the total.
+
+Two additional rows, 275 and 276, have [Dev Pratap Singh’s external Lean verification](https://isitsolved.com/lean/receipts/d0d38bb1bf4c). Independent integer computations here confirm their counterexamples. We did not reproduce those two Lean proofs in this project. The other 343 rows have no full proof or disproof certified in this review. A status here describes the evidence collected for the supplied snapshot. It does not determine the current state of the literature.
+
+Every row has a mathematical note, a reproducible program and a link into its output. Some programs check only small cases or approximate a quantity. The [reproduction guide](certificates/README.md) explains what was measured. Run `python3 verification/validate.py` from the root to check the ledger, proof hashes and result counts.
+
 ## A157237
 
 [Formal Conjectures PR #10563](https://github.com/google-deepmind/formal-conjectures/pull/10563) refutes the proposed list of zeros using [TheWaler's counterexample](https://lefttosolve.com/p/OeisA157237.conjecture). At $n=333811606269876$ the target is $667623212539751$. Bounding the exponents leaves 2,205 pairs. Exactly 549 have a positive remainder congruent to 1 modulo 6. One product gives a proper common divisor with each such remainder.
@@ -14,6 +22,7 @@ This project tracks 371 distinct declarations from 228 modules in the [12 Decemb
 
 | Row | What the argument establishes | Evidence |
 | ---: | --- | --- |
+| 4 | Excludes composite prime powers and squarefree products of two to five primes by a written reduction and exact integer enumeration. | [Argument](certificates/SquareCounts.md) · [Enumeration](verification/square-count.txt) |
 | 13 | A 29-mark Golomb ruler of length 623 and an elementary lower bound of 576. Optimality is unresolved here. | [Marks and argument](certificates/Results.md) |
 | 27–28 | The proposed big-O estimate is equivalent to boundedness of the ratio. This leaves the choice of direction open. | [Lean equivalence](Proofs/Bounds.lean) |
 | 55 | A sieve argument refutes the lower bound for prime sums of two squares. | [Written argument](certificates/A069004.md) |
@@ -22,7 +31,7 @@ This project tracks 371 distinct declarations from 228 modules in the [12 Decemb
 | 127 | A period-360 covering excludes an odd distance to the next odd semiprime. | [Certificate](certificates/Semiprime.md) |
 | 153 | A Pell recurrence yields infinitely many polygonal orders with infinitely many exceptions. | [Written extension](certificates/PolygonalObstruction.md) |
 | 181 | A duplication argument gives the numerator congruence for primes congruent to 2 modulo 3. | [Written argument](certificates/A208425.md) |
-| 224 | Lean proves the forward implication for all 748 pairs. The 717 excluded pairs fail by $n=39$. Sufficiency of the surviving 31 remains open here. | [Proof](Proofs/Exclusions.lean) · [Classification](certificates/polygonal_pairs.py) |
+| 224 | Lean proves the forward implication for all 748 pairs. The 717 excluded pairs fail by $n=39$. The 31 survivors [pass through one million](verification/survivors.csv). Sufficiency for all inputs remains open here. | [Proof](Proofs/Exclusions.lean) · [Classification](certificates/polygonal_pairs.py) |
 | 275–277 | Independent compositeness tests for the three counterexamples by Dev Pratap Singh. | [GMP verifier](certificates/verify_234360.cpp) |
 | 343 | The triple $(18,38,18)$ fails at $822335$ and its multiples by powers of four. The base case uses exhaustive integer arithmetic. | [Descent](certificates/arguments.md) · [Base case](certificates/verify_261876.py) |
 
