@@ -1,5 +1,11 @@
 import FormalConjectures.OEIS.«153330»
 
+/-!
+# From an individual first-hit residue estimate to the exact A153330 third statement
+
+The hypothesis is the integer form of a bound on each terminating orbit.
+-/
+
 namespace GapReduction
 
 open OeisA153330
