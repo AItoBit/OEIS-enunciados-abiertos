@@ -1,0 +1,125 @@
+98 valid premise with i<=50000 315 last i 49770
+99 five disjoint prefixes below 10^7, total length 1238
+102 10 [(5, 8), (13, 12), (17, 0), (29, 0)] numerators over n
+102 100 [(5, 100), (13, 108), (17, 96), (29, 84)] numerators over n
+102 1000 [(5, 996), (13, 996), (17, 992), (29, 980)] numerators over n
+128 3 approximate ratio 0.7040724873207844783
+128 5 approximate ratio 0.93096793995852028403
+128 7 approximate ratio 0.98356851051172800794
+128 9 approximate ratio 0.9959990849557598811
+134 no small witness for n 64
+134 no small witness for n 97
+134 no small witness for n 103
+134 no small witness for n 113
+134 no small witness for n 137
+134 no small witness for n 179
+134 no small witness for n 197
+134 no small witness for n 201
+134 no small witness for n 205
+134 no small witness for n 211
+134 no small witness for n 214
+134 no small witness for n 241
+134 no small witness for n 243
+134 no small witness for n 259
+134 no small witness for n 283
+134 no small witness for n 295
+134 no small witness for n 317
+134 no small witness for n 319
+134 no small witness for n 321
+134 no small witness for n 325
+134 no small witness for n 331
+134 no small witness for n 335
+134 no small witness for n 355
+134 no small witness for n 356
+134 no small witness for n 362
+134 no small witness for n 365
+134 no small witness for n 371
+134 no small witness for n 389
+134 no small witness for n 391
+134 no small witness for n 394
+134 no small witness for n 409
+134 no small witness for n 419
+134 no small witness for n 421
+134 no small witness for n 428
+134 no small witness for n 431
+134 no small witness for n 433
+134 no small witness for n 441
+134 no small witness for n 445
+134 no small witness for n 446
+134 no small witness for n 449
+134 no small witness for n 451
+134 no small witness for n 465
+134 no small witness for n 467
+134 no small witness for n 469
+134 no small witness for n 471
+134 no small witness for n 473
+134 no small witness for n 475
+134 no small witness for n 481
+134 no small witness for n 484
+134 no small witness for n 491
+134 no small witness for n 493
+134 no small witness for n 497
+134 no small witness for n 499
+134 tested n=1..500 using k=1..50, values below 2^64
+136 n=2..500 left without a witness under 2^64 108 first ten [29, 53, 67, 71, 72, 74, 77, 86, 88, 89]
+142 maximum and first index for n=2..3000 (31286, 2221)
+155 first twelve terms [2, 3, 5, 11, 37, 13, 7, 29, 17, 19, 43, 23]
+169 prime indices for values below 2^64 [0, 1, 2, 4, 5, 8]
+184 all interval comparisons passed for n=5893..100000
+185 all interval comparisons passed for n=2009..100000
+193 recurrence polynomial irreducible at n=1..30
+195 2 least eligible s = 3
+194 2 prime values among s=1..1000 302
+195 3 least eligible s = 12
+194 3 prime values among s=1..1000 113
+195 4 least eligible s = 12
+194 4 prime values among s=1..1000 95
+195 5 least eligible s = 9
+194 5 prime values among s=1..1000 52
+195 6 least eligible s = 21
+194 6 prime values among s=1..1000 45
+195 7 least eligible s = 12
+195 8 least eligible s = 26
+195 9 least eligible s = 23
+195 10 least eligible s = 30
+195 11 least eligible s = 24
+197 1 irreducible modulo 3
+197 2 irreducible modulo 5
+197 3 irreducible modulo 3
+197 4 irreducible modulo 7
+197 5 irreducible modulo 11
+197 6 irreducible modulo 3
+197 7 irreducible modulo 5
+197 8 irreducible modulo 53
+197 9 irreducible modulo 71
+197 10 irreducible modulo 13
+197 11 irreducible modulo 5
+197 12 irreducible modulo 11
+197 13 irreducible modulo 47
+197 14 irreducible modulo 13
+197 15 irreducible modulo 67
+197 17 irreducible modulo 5
+197 18 irreducible modulo 3
+197 19 irreducible modulo 11
+197 20 irreducible modulo 67
+197 21 irreducible modulo 43
+197 22 irreducible modulo 5
+197 23 irreducible modulo 7
+197 24 irreducible modulo 19
+209 -6 -6 last exceptions at n=30..2000 [1607, 1718, 1943]
+209 -6 0 last exceptions at n=30..2000 [151, 152, 347]
+209 -6 6 last exceptions at n=30..2000 [1595, 1712, 1931]
+209 0 -6 last exceptions at n=30..2000 [47, 68, 103]
+209 0 0 last exceptions at n=30..2000 []
+209 0 6 last exceptions at n=30..2000 [62, 91]
+209 6 -6 last exceptions at n=30..2000 [1613, 1724, 1949]
+209 6 0 last exceptions at n=30..2000 [157, 158, 353]
+209 6 6 last exceptions at n=30..2000 [1601, 1718, 1937]
+211 2 1000 last missing [6, 16, 24]
+211 4 400 last missing [6, 13, 20, 22]
+211 8 30 last missing [22, 25, 26, 30]
+214 2 400 last missing [6, 30, 54]
+214 3 400 last missing []
+214 5 400 last missing [9, 12, 19, 28]
+246 no witnesses with exponent 4..50 and upper endpoint 3..5000
+249 squarefree terms at n=0..5

@@ -1,0 +1,37 @@
+5 first ten sequence terms [2, 3, 7, 43, 13, 53, 5, 6221671, 38709183810571, 139]
+16 all odd n from 3 to 9999
+25 practical denominator implication through 10000
+17 Apéry polynomial irreducible over Q at n=1..35
+196 weighted polynomial irreducible over Q at n=1..50
+21 1 start 2 difference 1
+21 2 start 2 difference 1
+21 3 start 3 difference 2
+21 4 start 5 difference 6
+21 5 start 5 difference 6
+21 6 start 7 difference 30
+21 7 start 7 difference 150
+21 8 start 11 difference 1210230
+21 9 start 11 difference 32671170
+23 no square decimal prefixes at n=0..120 by rational intervals
+24 empty integer intervals at n=0..120 by rational bounds
+26 only zero determinant at n=4 through n=30
+56 irreducible prime matrix characteristic polynomial for n=24..40
+57 disjoint spectra at n=24..40, see Results.md for interlacing
+62 m = 0 zero determinants for n=29..50 []
+62 m = 1 zero determinants for n=29..50 []
+62 m = 2 zero determinants for n=29..50 []
+61 nonzero determinants for n=29..50
+45 p = 2 least period 3
+45 p = 3 least period 13
+45 p = 5 least period 781
+45 p = 7 least period 137257
+76 three-bit primes below 2^64 164 largest 9223372036863164417
+82 composite starts through 1000 with a verified prime below 2^64 190 (1000, 1000999)
+89 first hits for odd primes through 60 at n<=1500 {3: 7, 5: 20, 7: 42, 11: 77, 13: 156, 17: 272, 19: 342, 29: 386, 23: 506, 31: 930, 43: 1247, 37: 1332}
+115 no shorter prime-free interval for n=1..499
+141 all eligible primes up to 10000
+137 even terms among first 100000 50028
+138 consecutive differences of magnitude one at i<100000 4 last 14
+188 last square with at most three zero bits through 10^6 181
+189 only 3 and powers of two through n=1050
+190 least indices for m=1..10 [3, 5, 11, 17, 37, 67, 131, 257, 521, 1031]

@@ -1,9 +1,15 @@
 # Reproduction guide
 
-Run the following from this directory. Python checks use Python 3.11 and SymPy 1.14 with assertions enabled. Use a recent C++ compiler, GMP and OpenMP for the last group. The largest calculations can run for several minutes.
+Run the following from this directory. Python checks use Python 3.11 with SymPy 1.14 and mpmath 1.3 with assertions enabled. Use a recent C++ compiler, GMP and OpenMP for the last group. The largest calculations can run for several minutes.
 
 | Rows | Script | Recorded output |
 | --- | --- | --- |
+| Selected rows through 196 | [additional.py](additional.py) | [Exact arithmetic and polynomial tests](../verification/additional.txt) |
+| Selected rows 18–88 | [boundary.py](boundary.py) | [Boundary cases and interval comparisons](../verification/boundary.txt) |
+| Selected rows 98–249 | [further.py](further.py) | [Finite checks and diagnostics](../verification/further.txt) |
+| Selected rows 27–368 | [companion.py](companion.py) | [Examples alongside arguments](../verification/companion.txt) |
+| 84, 127, 147, 153, 224, 343 | Individual scripts below | [Output with row numbers prepended](../verification/individual.txt) |
+| 275–277 | [verify_234360.cpp](verify_234360.cpp) | [Totient checks by conjecture number](../verification/totients.txt) |
 | 1–90 | [finite_small.py](finite_small.py) | [Selected cases](finite_small.txt) |
 | 91–180 | [audit_middle.py](audit_middle.py) | [Selected cases](finite.log) |
 | 181–275 | [finite_scan.py](finite_scan.py) | [Selected cases](finite-scan.txt) |
@@ -15,6 +21,10 @@ Run the following from this directory. Python checks use Python 3.11 and SymPy 1
 | 343 | [crosscheck_261876.cpp](crosscheck_261876.cpp) | [Sorted and ordered counts](../verification/four-squares.txt) |
 
 ```sh
+python3 additional.py
+python3 boundary.py
+python3 further.py
+python3 companion.py
 python3 finite_small.py
 python3 audit_middle.py
 python3 finite_scan.py
@@ -35,3 +45,5 @@ c++ -std=c++17 -O3 -fopenmp verify_234360.cpp -lgmpxx -lgmp -o /tmp/oeis-gmp
 ```
 
 A finite calculation can disprove a universal claim or prove an existence statement by a witness. Passing an initial segment alone leaves every larger input untested. All references to row numbers use [the original CSV](../snapshot/indice-completo.csv), excluding its header.
+
+The [ledger](../PROGRESS.md) links each declaration to a script and the relevant output lines. Some rows share a computation. Floating-point estimates, interval experiments and probable-prime reports are exploratory. In row 346 the strict increase assertion runs before the output for rows 344 and 345.

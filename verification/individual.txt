@@ -1,0 +1,13 @@
+84 A092243(261150) = 1, p[261150] = 3666581, 126044 rises, 126043 falls, 9062 ties
+127 Verified the double cover for all 360 residues. A114137 omits 31578183342437226018483364220022071159573.
+147 A157237(333811606269876) = 0. Found proper divisors for all 549 admissible differences.
+153 d = 1, t = 1, m = 33, prime = 1019, n = 18
+153 d = 7, t = 5, m = 801, prime = 1521835099, n = 4506488762
+153 d = 41, t = 29, m = 26913, prime = 67091663550139, n = 230914277994033
+224 748 pairs tested, 31 survive and 717 are excluded.
+224 The last excluded pair (3, 22) first fails at n = 39.
+224 The 31 surviving pairs still require proofs for all n greater than 39.
+343 (42, 98, 14), n=56271: 37516 ordered decompositions, 0 square hits
+343 (42, 98, 14), n=80519: 40848 ordered decompositions, 0 square hits
+343 (42, 98, 14), n=867711: 656320 ordered decompositions, 0 square hits
+343 (18, 38, 18), n=822335: 496920 ordered decompositions, 0 square hits

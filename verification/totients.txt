@@ -1,0 +1,3 @@
+4 n=3998 nonsquare=2 divisor=3540 Fermat=455 checked=3997
+1 n=4722 nonsquare=0 divisor=3475 Fermat=1246 checked=4721
+3 n=7588 nonsquare=0 divisor=5597 Fermat=1990 checked=7587

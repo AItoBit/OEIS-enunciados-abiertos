@@ -56,6 +56,11 @@ for i,(s,r,md) in enumerate(zip(source,rows,entry),1):
     assert f'({path}#L{line})' in md
     if i in expected or r['status'].startswith('Verified'):
         assert expected.get(i)==r['status'],i
+    assert r['calculation'] and r['output'] and '#L' in r['output']
+    file,where=r['output'].split('/blob/main/')[1].split('#')
+    bounds=[int(v[1:]) for v in where.split('-')]
+    assert 1<=bounds[0]<=bounds[-1]<=len(read(file).splitlines()),i
+    assert '[Output]('+file+'#'+where+')' in md,i
     for link in ['reference','calculation','lean']:
         if r[link]:
             assert (root/r[link].split('/blob/main/')[1]).is_file(),(i,link)
