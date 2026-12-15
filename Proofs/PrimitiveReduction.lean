@@ -75,11 +75,11 @@ private lemma cover {p k m d e : ℕ} (hp : p.Prime) (hm : 0 < m)
   · rw [hx, mul_assoc] at h
     rw [hx] at hc
     exact Or.inr (Finset.mem_image.mpr ⟨x, unitary_of_product hm
-      (Nat.eq_of_mul_eq_mul_left (pow_pos hp.pos k) h) hc.coprime_mul_left_right, hx.symm⟩)
+      (Nat.eq_of_mul_eq_mul_left (pow_pos hp.pos k) h) (hc.coprime_dvd_left (dvd_mul_left x (p^k))), hx.symm⟩)
   · rw [hy, mul_left_comm] at h
     rw [hy] at hc
     exact Or.inl (unitary_of_product hm
-      (Nat.eq_of_mul_eq_mul_left (pow_pos hp.pos k) h) hc.coprime_mul_right_right)
+      (Nat.eq_of_mul_eq_mul_left (pow_pos hp.pos k) h) (hc.coprime_dvd_right (dvd_mul_left y (p^k))))
 
 private lemma usigma_bound {p k m : ℕ} (hp : p.Prime) (hk : 0 < k)
     (hm : 0 < m) (hc : ¬ p ∣ m) :
