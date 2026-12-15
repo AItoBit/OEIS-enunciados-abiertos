@@ -1,6 +1,6 @@
 # OEIS in Lean 4
 
-[**All 371 declarations**](PROGRESS.md) · [CSV](progress.csv) · [Original index](snapshot/INDICE.md) · [Lean checks](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/workflows/lean.yml)
+[**All 371 declarations**](PROGRESS.md) · [Formal Conjectures submissions](SUBMISSIONS.md) · [CSV](progress.csv) · [Original index](snapshot/INDICE.md) · [Lean checks](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/workflows/lean.yml)
 
 This project tracks 371 distinct declarations from 228 modules in the [12 December 2026 snapshot of Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/OEIS). Each row links to the statement, gives a mathematical observation or a remaining obstacle and records related work where available.
 
