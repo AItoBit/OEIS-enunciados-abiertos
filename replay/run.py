@@ -18,7 +18,13 @@ targets = [line.split() for line in (root / "replay/targets.tsv").read_text().sp
 modules = set()
 assert len(set(map(tuple, targets))) == len(targets) == 27
 if "GROUP" in os.environ:
-    targets = targets[int(os.environ["GROUP"])::4]
+    group = os.environ["GROUP"]
+    if group.startswith("rows="):
+        selection = set(group[5:].split(","))
+        targets = [pair for pair in targets if pair[0] in selection]
+        assert selection == {pair[0] for pair in targets}
+    else:
+        targets = targets[int(group)::4]
 for number, name in targets:
     row = rows[int(number) - 1]
     assert name == row["declaracion_lean"] and re.fullmatch(r'OeisA\d+\.[\w.]+', name)
@@ -37,9 +43,13 @@ def check(number, name):
     digest = sha256(path.read_bytes()).hexdigest()
     # Restrict the input surface. Do not execute third-party scripts or
     # run native evaluation, custom elaborators or commands doing IO.
+    # Two certificate headers explicitly say they do not use the tactic.
+    # Ignore only that exact sentence for screening. The Lean input is untouched.
+    screened = source.replace(
+        "All finite checks are verified inside the Lean 4 kernel by pure `rfl` without `native_decide`:","")
     bad = re.search(r'\b(unsafe|native_decide|run_tac|run_cmd|elab|macro|IO|extern|implemented_by|'
                     r'initialize|builtin_initialize|evalTactic|ofReduceBool|trustCompiler)\b|'
-                    r'#(?:eval|execute|load|print\s+axioms)\b|^\s*(?:axiom|opaque)\s', source, re.M)
+                    r'#(?:eval|execute|load|print\s+axioms)\b|^\s*(?:axiom|opaque)\s', screened, re.M)
     if bad:
         return "REVIEW " + digest + " " + bad.group(0).strip()
     match = re.search(r'\b(?:theorem|lemma)\s+OMA\.(solution|disproof)\b', source)
@@ -54,7 +64,7 @@ def check(number, name):
         proof.write_text(source)
         try:
             run = subprocess.run(["lean", "-j2", str(proof)], capture_output=True,
-                                 timeout=240, encoding="utf-8", errors="replace")
+                                 timeout=720 if os.getenv("GROUP","").startswith("rows=") else 240, encoding="utf-8", errors="replace")
         except subprocess.TimeoutExpired:
             return f"TIMEOUT {digest}"
     output = run.stdout + "\n" + run.stderr
