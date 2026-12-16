@@ -87,3 +87,5 @@ The [39 separate arithmetic controls](verification/controls/README.md) test a wi
 - [Rows 41–45](research/2026-12-16-batch-041-045.md): row 41 previously verified; rows 42–45 partial.
 - [Rows 46–50](research/2026-12-16-batch-046-050.md): five partial results, with exact reproducible computations.
 - Continue with rows **51–55**. This research pass covers rows 1–50 in sequence according to the existing batch records. The baseline ledger remains intact; these new reports do not increase the complete Lean count of 28. No new upstream submission was made because the advances are partial and row 41 already has an open proposal.
+
+- [Rows 51–55](research/2026-12-16-batch-051-055.md): four partial results; row 55 previously verified refutation, related upstream PR confirmed open. Sequential checkpoint supersedes the earlier next-batch note: continue with **56–60**. Complete certified count remains 28.
