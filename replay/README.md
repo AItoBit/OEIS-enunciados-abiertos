@@ -1,6 +1,6 @@
 # Lean results for the supplied snapshot
 
-**28 distinct results reproduced here, 18 proofs and 10 refutations.** The [separate compilation for row 276](Row276.md) is included in this count.
+**30 distinct results reproduced here, 19 proofs and 11 refutations.** The [separate compilation for row 276](Row276.md) and the [two exact A034693 wrappers](../research/2026-12-16-pilot-01.md#replay-result) are included in this count.
 
 The [single-file replay](run.py) accepted **18 proofs and 9 refutations** from [Open Math Agents](https://github.com/lefttosolve2/open-math-agents/tree/80923aae55844ff7b63c78eaec6ea74f63ca0f70/proofs). Each result here refers to a different statement. Attribution identifies the source of the Lean file or port. Mathematical priority may belong to other authors.
 

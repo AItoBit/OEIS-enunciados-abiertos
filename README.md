@@ -6,7 +6,7 @@ This project tracks 371 distinct declarations from 228 modules in the [12 Decemb
 
 ## Results as of 15 December 2026
 
-**28 of 371 statements have a complete Lean result reproduced here.** There are 18 proofs and 10 refutations. These are [individually checked third-party formalizations](replay/README.md) with credit, source revisions, file hashes and build logs. Our shorter proof for row 147 settles the same statement and is counted once. The [18 local proof files](Proofs/) also contain partial results, which do not add to the total.
+**30 of 371 statements have a complete Lean result reproduced here.** There are 19 proofs and 11 refutations. These are [individually checked formalizations](replay/README.md) with credit, source revisions, file hashes and build logs. Our shorter proof for row 147 settles the same statement and is counted once. The [18 local proof files](Proofs/) also contain partial results, which do not add to the total.
 
 The total includes [row 276](replay/Row276.md), for which seven Lean modules cover 7,587 indices. The combined proof is checked against the exact original proposition. The three A234360 counterexamples were discovered by Dev Pratap Singh. The other 343 rows have no full proof or disproof certified in this review. A status here describes the evidence collected for the supplied snapshot. It does not determine the current state of the literature.
 
@@ -24,7 +24,7 @@ Every row has a mathematical note, a reproducible program and a link into its ou
 | ---: | --- | --- |
 | 4 | Excludes composites with up to four distinct primes and squarefree products of five primes by exact integer enumeration. | [Repeated factors](certificates/RepeatedFactors.md) · [Squarefree case](certificates/SquareCounts.md) · [Enumeration](verification/square-count.txt) |
 | 13 | A 29-mark Golomb ruler of length 623 and an elementary lower bound of 576. Optimality is unresolved here. | [Marks and argument](certificates/Results.md) |
-| 27–28 | The proposed big-O estimate is equivalent to boundedness of the ratio. This leaves the choice of direction open. | [Lean equivalence](Proofs/Bounds.lean) |
+| 27–28 | The proposed big-O estimate is equivalent to boundedness of the ratio. The separate exact replay refutes Big O and proves the ratio unbounded. | [Lean equivalence](Proofs/Bounds.lean) |
 | 48–49 | The only primitive term through $10^{30}$ is 108. Any odd primitive term has at least six prime bases. | [Bounded theorem](certificates/CoreBound.md) · [Unbounded exclusions](certificates/A063880.md) · [Lean equivalence](Proofs/PrimitiveReduction.lean) · [Lean through three repeated primes](replay/SmallCore.md) |
 | 55 | A sieve argument refutes the lower bound for prime sums of two squares. | [Written argument](certificates/A069004.md) |
 | 84 | The prime-gap score is positive at index 261150. | [Two sieves](certificates/score.py) |
