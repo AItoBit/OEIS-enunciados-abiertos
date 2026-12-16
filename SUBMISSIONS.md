@@ -48,3 +48,7 @@ The files below are attributed to their original contributors. They are the thre
 - Row 92 · [`OeisA100800.conjecture`](https://github.com/lefttosolve2/open-math-agents/blob/80923aae55844ff7b63c78eaec6ea74f63ca0f70/proofs/OeisA100800.conjecture.lean) by waspflannel · verified proof
 - Row 123 · [`OeisA113258.conjecture`](https://github.com/lefttosolve2/open-math-agents/blob/80923aae55844ff7b63c78eaec6ea74f63ca0f70/proofs/OeisA113258.conjecture.lean) by WillyNilsson · verified refutation
 - Row 153 · [`OeisA160324.conjecture5`](https://github.com/lefttosolve2/open-math-agents/blob/80923aae55844ff7b63c78eaec6ea74f63ca0f70/proofs/OeisA160324.conjecture5.lean) by cjchaffin · verified refutation
+
+## Batch 66–70 (16 December 2026)
+
+[Research and exact experiments](research/2026-12-16-batch-066-070.md). No PR created; no new CI run claimed. All five original declarations are open on upstream main; title/body searches by IDs 72200, 76495, 77408, 78680, 78729 returned no PR matches. Results are partial, Lean/Lake unavailable locally, and upstream already contains the length-four test for A078729. The contribution, proof, agent and Mathlib AI rules were checked; no Palomar link or unverified proof claim submitted. The earlier 28 replays and proposals above remain unchanged.
