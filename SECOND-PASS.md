@@ -81,3 +81,9 @@ python3 ordered.py
 All ten results above retain their original hypotheses. Arithmetic verifiers, written arguments and Lean proofs have different scopes. An external estimate used in the Collatz argument is an explicit mathematical dependency. The calculations cover the finite pieces listed in the [note](certificates/CollatzBoth.md). No priority claim is made.
 
 The [39 separate arithmetic controls](verification/controls/README.md) test a witness search method. They are outside the OEIS count.
+
+## Sequential research checkpoint (16 December 2026)
+
+- [Rows 41–45](research/2026-12-16-batch-041-045.md): row 41 previously verified; rows 42–45 partial.
+- [Rows 46–50](research/2026-12-16-batch-046-050.md): five partial results, with exact reproducible computations.
+- Continue with rows **51–55**. This research pass covers rows 1–50 in sequence according to the existing batch records. The baseline ledger remains intact; these new reports do not increase the complete Lean count of 28. No new upstream submission was made because the advances are partial and row 41 already has an open proposal.
