@@ -1,0 +1,23 @@
+name: OEIS pilot - A034693 independent replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/oeis-pilot-a034693.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay only rows 27 and 28
+        run: bash research/2026-12-16-pilot-a034693-replay.sh
