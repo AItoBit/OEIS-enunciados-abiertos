@@ -134,3 +134,30 @@ an infinite progression of positive $h$, and ensure $\gcd(h,j)=1$ since
 no prime dividing $M$ can divide both coordinates. This gives unbounded $s$
 in the required class. Any prime congruent to 5 or 7 modulo 8 that divides
 $h^2+2j^2$ must divide both coordinates, which is impossible.
+
+## Explicit witnesses for the fixed order \(m=33\)
+
+For conjecture 5 alone, the known \(m=33\) obstruction admits a fixed, explicit
+family. No prime progression, general CRT lifting, or Pell extension is needed.
+For \(k\ge0\), put
+\[
+h=21+17952k,\quad s=h^2+2\cdot17^2,\quad d=42k+17952k^2,\quad
+n=18+1019d+8976d^2.
+\]
+Expansion gives \(s=1019+17952d\) and \(s^2=35904n+392089\). The sequence
+of \(n\)'s is unbounded, \(s\equiv11\pmod{16}\), and \(h\equiv4\pmod{17}\).
+
+In the square-completion identity at \(m=33\), \(B=17\), \(T=544(x+z)-511\),
+\(U=32x-34z+1\), and \(V=66y-31\). A representation of \(n\) would give
+\(s^2=T^2+136(V^2+2U^2)\). The positive integers \(a=(s-T)/2\) and
+\(b=(s+T)/4\) satisfy \(a\equiv5\pmod8\), \(a+2b=s\), and
+\(ab=17(V^2+2U^2)\). As in Section 3, some prime \(q\equiv5\) or \(7\pmod8\)
+occurs in \(a\) to odd order. Such a prime cannot divide \(s=h^2+2\cdot17^2\):
+by the nonsquare criterion for \(-2\), it would divide both \(h\) and \(17\).
+Thus \(q\nmid b\). Its valuation in \(ab\) is odd, but its valuation in
+\(17(V^2+2U^2)\) is even, a contradiction.
+
+This is an optional written simplification of the cited obstruction, not a new
+Lean replay. For a small implementation, start with Mathlib's
+[criterion for \(-2\)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.html#ZMod.exists_sq_eq_neg_two_iff).
+Reuse the existing exact external replay rather than counting a second result.
