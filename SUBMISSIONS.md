@@ -52,3 +52,7 @@ The files below are attributed to their original contributors. They are the thre
 ## Batch 66–70 (16 December 2026)
 
 [Research and exact experiments](research/2026-12-16-batch-066-070.md). No PR created; no new CI run claimed. All five original declarations are open on upstream main; title/body searches by IDs 72200, 76495, 77408, 78680, 78729 returned no PR matches. Results are partial, Lean/Lake unavailable locally, and upstream already contains the length-four test for A078729. The contribution, proof, agent and Mathlib AI rules were checked; no Palomar link or unverified proof claim submitted. The earlier 28 replays and proposals above remain unchanged.
+
+## Batch 71–75 (16 December 2026)
+
+[Research and exact experiments](research/2026-12-16-batch-071-075.md). Prior certified replays for rows 71–73 retained with original credits: draonbioetl (71–72), eliayousf (73), run [49479976260](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49479976260). Existing proposals [#8761](https://github.com/google-deepmind/formal-conjectures/pull/8761) and [#8790](https://github.com/google-deepmind/formal-conjectures/pull/8790) verified open and unmerged, not duplicated. Rows 74–75 remain open on main; searches by ID found no matching PR. Both have partial results only. No new upstream PR and no new CI run, Lean/Lake unavailable locally. Contribution/proof/AI policy checked, including the human-written PR description requirement. Cumulative 28 certified replay entries unchanged.
