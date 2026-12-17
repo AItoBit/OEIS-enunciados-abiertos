@@ -80,3 +80,7 @@ The files below are attributed to their original contributors. They are the thre
 ## Focused pilot, batch 2 (17 December 2026)
 
 [Report](research/2026-12-17-pilot-02.md). A034693 rows 27–28 remain certified; no matching Palomar entry confirmed. Upstream proof and contribution rules rechecked. No new PR or CI run; authenticated registry submission and human review remain blockers. Rows 81 and 104 do not yet have complete formal proofs. No duplicate or premature PR opened.
+
+## A034693 upstream draft attempt (17 December 2026)
+
+Prepared a documentation-only branch from upstream main at c11508210912a7984671a77979dfd16aa72e4648: [compare](https://github.com/google-deepmind/formal-conjectures/compare/main...AItoBit:oeis-a034693-certified-results-draft), commit [24974ea](https://github.com/AItoBit/formal-conjectures/commit/24974eaf6270889e9da0c22a5dbe78b5649c8d11). Both verified results are referenced; no declaration/category changes or invented Palomar link. The attempt to open an upstream draft PR returned HTTP 403 (Resource not accessible by integration). No PR number exists and no upstream CI run is claimed. Palomar registration and human review remain pending.
