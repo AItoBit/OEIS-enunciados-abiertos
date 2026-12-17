@@ -108,3 +108,7 @@ The [39 separate arithmetic controls](verification/controls/README.md) test a wi
 ## Focused pilot (16 December 2026), batch 1
 
 - [Pilot report](research/2026-12-16-pilot-01.md): selected rows **27–28** (A034693), already supported by the pinned external proof/refutation, rather than filling the batch with open searches. The prior 28 complete independent replays remain unchanged. Added an isolated exact-type and axiom replay; [CI run 49867293246](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/49867293246) was in progress at reporting. Next pilot batch: inspect that run and logs, resolve submission gates, and only add other well-supported candidates if appropriate. No upstream submission. The sequential row-96 checkpoint and earlier row 61–65 reproduction gap are retained.
+
+## Focused pilot, batch 2 (17 December 2026)
+
+[Report](research/2026-12-17-pilot-02.md): bounded review of rows 81 and 104 and publication requirements for the already certified rows 27–28. No new complete result; ledger remains 30/371 (19 proofs, 11 refutations). Prefer on-demand batches while usage is constrained. Sequential checkpoint row 96 and all earlier records retained.
