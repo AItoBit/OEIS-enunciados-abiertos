@@ -1,3 +1,0 @@
-(3, 5, 7) Counter({'linear': 681, 'strict': 307}) max split 255 vertices 3367
-(3, 5, 11) Counter({'linear': 2234, 'strict': 775}) max split 511 vertices 10104
-(3, 5, 13) Counter({'linear': 9572, 'strict': 1959}) max split 2047 vertices 38318

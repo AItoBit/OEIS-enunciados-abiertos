@@ -1,0 +1,1 @@
+{"challenge_module":"Challenge","solution_module":"Solution","theorem_names":["OeisA157237.conjecture"],"definition_names":["OeisA157237.a"],"permitted_axioms":["propext","Classical.choice","Quot.sound"]}

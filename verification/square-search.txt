@@ -1,2 +1,0 @@
-A261876 all 8k+7 through 16000000
-A280831 all 8k+7 through 1000000

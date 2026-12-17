@@ -1,5 +1,0 @@
-Odd support of size 1 excluded in 1 calls.
-Odd support of size 2 excluded in 1 calls.
-Odd support of size 3 excluded in 67 calls.
-Odd support of size 4 excluded in 6801 calls.
-Odd support of size 5 excluded in 35653045 calls.

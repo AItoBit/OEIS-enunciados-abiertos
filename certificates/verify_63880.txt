@@ -1,8 +1,0 @@
-Odd support of size 1: excluded, 0 intervals
-Odd support of size 2: excluded, 13 intervals
-Odd support of size 3: excluded, 372 intervals
-Odd support of size 4: excluded, 20096 intervals
-2^2 times two odd powers: excluded, 11 intervals
-2^3 times two odd powers: excluded, 12 intervals
-2^4 times two odd powers: excluded, 21 intervals
-2^5 times two odd powers: excluded, 33 intervals

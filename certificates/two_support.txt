@@ -1,4 +1,0 @@
-exponent pairs 529
-smaller prime tests 30226
-binary searches 14017
-All (p,a,q,b,n) with p<q: [(3, 1, 7, 1, 21)]

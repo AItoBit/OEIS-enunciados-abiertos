@@ -1,0 +1,52 @@
+version: "v0.4"
+project:
+  name: "A157237: a missing index in the proposed zero set"
+  description: >-
+    The proposed zero set omits the index 333811606269876. At that index
+    there are no representations counted by a(n). The index is due to
+    TheWaler with AI assistance. The gcd certificate formalizes this
+    counterexample and does not classify the full zero set.
+  authors: ["AItoBit"]
+  responsible_maintainers: ["AItoBit"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P05"]
+sources:
+  - title: "OEIS A157237"
+    id: "https://oeis.org/A157237"
+    type: "web post"
+    relationship: "background"
+  - title: "A157237 counterexample by TheWaler"
+    id: "https://lefttosolve.com/p/OeisA157237.conjecture"
+    type: "web post"
+    relationship: "formalizes"
+  - title: "Formal Conjectures PR #10563"
+    id: "https://github.com/AItoBit/formal-conjectures/blob/6c202a89bc0ca430f71da600fccc2fe17bb6d501/FormalConjectures/OEIS/157237.lean"
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+status:
+  scope: "Refutation of the proposed zero set, not a classification of all zeros."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT"]
+      framework: "ChatGPT"
+      tool_setup: "Adapted the AI-assisted gcd formalization from PR #10563 to standalone Mathlib modules."
+review:
+  status: "self-assessed"
+  notes: "The pinned Lean version compiled Solution locally. The PR reviewer independently checked the gcd arithmetic. No registry review or independent Comparator run is claimed."
+fidelity:
+  divergences: "The definition of a and the theorem type are unchanged. Catalogue metadata and tests are omitted."
+alignment:
+  namespace: "OeisA157237"
+  statements:
+    - source: "Formal Conjectures PR #10563, conjecture"
+      lean: "OeisA157237.conjecture"
+      module: "Solution"
+      status: "proved"
+acknowledgements: "TheWaler found the counterexample. The Formal Conjectures Authors supplied the catalogue statement."

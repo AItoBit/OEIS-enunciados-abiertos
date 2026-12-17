@@ -1,3 +1,0 @@
-4 All Pell enumerations for K=5..1023, Y=1..10000 match direct search
-4 Checked all odd inputs from 3 to 1499 against the original definition
-224 Accepted all 31 extremal witnesses by trial division and checked every earlier split

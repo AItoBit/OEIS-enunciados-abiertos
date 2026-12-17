@@ -1,4 +1,0 @@
-56271 sorted=1588 ordered=37516 hits=0
-80519 sorted=1722 ordered=40848 hits=0
-867711 sorted=27464 ordered=656320 hits=0
-822335 sorted=20786 ordered=496920 hits=0
