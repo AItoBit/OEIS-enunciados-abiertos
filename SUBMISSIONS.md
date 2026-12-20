@@ -108,3 +108,19 @@ Prepared a documentation-only branch from upstream main at c11508210912a7984671a
 ## 20 December 2026 — A255916
 
 [Local universality research](research/2026-12-20-a255916-local-universality.md), rows 334–335. Existing [issue #9678](https://github.com/google-deepmind/formal-conjectures/issues/9678) credits the finite-search candidates to LautaroPetaccio, with independent finite checks by viftode4. The new local argument is not global universality or a kernel-verified result. No new PR or CI run; no duplicate issue created. Count remains 31/371.
+
+## 20 December 2026 — complete publication audit of 31 certified declarations
+
+All 31 certified rows were compared against the existing submission ledger. Twenty related PRs covering 25 rows are open and unmerged at inspection: #7982, #8674, #8761, #8790, #8626, #8718, #7725, #8071, #8208, #10563, #8673, #8760, #8670, #9340, #8359, #8212, #8297, #8070, #8625, #9282. In particular #8208 is a conditional proposal, not itself the independent unconditional certification. No duplicates created. #10692 is merged but contains only the attribution changes, not the status changes for rows 27–28.
+
+The remaining six certified declarations have five separate status-only branches on AItoBit/formal-conjectures, based on upstream ecc6eb8fff91580c0a16ad135adae1d1323b2c35. Frozen and current target signatures were compared; definition changes were absent, and intervening file differences were limited to attribution/test/API proof changes. Each diff changes only its intended module, preserves original proof credits, and records the true proposition (negates the whole original proposition for refutations). No new proof is claimed from an upstream placeholder.
+
+| Rows | OEIS | Branch | Commit |
+|---|---|---|---|
+| 27–28 | A034693 | [compare](https://github.com/google-deepmind/formal-conjectures/compare/main...AItoBit:oeis-34693-asymptotic-status?expand=1) | 593cdb5129db3fd78422aaabf2bb1cdc378439e8 |
+| 92 | A100800 | [compare](https://github.com/google-deepmind/formal-conjectures/compare/main...AItoBit:oeis-100800-verified-status?expand=1) | 5a744d8c374e31583e0f65d200502236d69a2009 |
+| 123 | A113258 | [compare](https://github.com/google-deepmind/formal-conjectures/compare/main...AItoBit:oeis-113258-verified-refutation-status?expand=1) | 2719d26852dab3f1ce6987bd4ca5a6a42ff39e6a |
+| 153 | A160324 | [compare](https://github.com/google-deepmind/formal-conjectures/compare/main...AItoBit:oeis-160324-verified-refutation-status?expand=1) | 8d8c181ca6db6250fe8c9d551e58e318b735094c |
+| 196 | A217785 | [compare](https://github.com/google-deepmind/formal-conjectures/compare/main...AItoBit:oeis-217785-irreducibility-status?expand=1) | 524546fd4505689095d754b455566a023e34ca93 |
+
+The current upstream PROOFS/AGENTS/CONTRIBUTING policies permit status-only changes without Palomar links; no fictitious registry IDs or linter bypasses were added. A draft PR creation attempt for A217785 returned HTTP 403 (Resource not accessible by integration). Since this is the same upstream permission blocker, no redundant failed requests were made for the other four branches. No new upstream PR number or CI run exists. Branches remain ready for human review, a human-written description, and upstream module build validation; independent replay evidence remains in the ledger. Original authors retain proof credit. No partial or unverified statement was submitted.
