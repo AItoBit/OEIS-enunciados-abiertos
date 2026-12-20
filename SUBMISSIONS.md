@@ -88,3 +88,7 @@ Prepared a documentation-only branch from upstream main at c11508210912a7984671a
 ## 20 December 2026
 
 [PR #10692](https://github.com/google-deepmind/formal-conjectures/pull/10692) confirmed merged after the proof references were removed and the Ordowski/Greathouse attributions retained. This does not mark the two statements research solved. Their separate exact-type Lean CI remains valid. [Row 96 report](research/2026-12-20-a103662-suffix-obstruction.md) is partial and no new upstream PR or CI was initiated. Bounded Palomar searches produced no indexed matching entries for A034693, A100800, A113258 or A160324; registry and human-review gates remain. No duplicate submitted.
+
+## 20 December 2026 — A007406
+
+[Research and arithmetic certificate](research/2026-12-20-a007406-padic-tree.md) (row 19). No new upstream PR or CI run: the unrestricted conjecture remains open and the written/finite certificate has not been replayed in Lean. Search found closed correction #4417, not a resolution of the current target. Preserve existing entries and all prior certifications.
