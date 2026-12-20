@@ -136,3 +136,7 @@ The [39 separate arithmetic controls](verification/controls/README.md) test a wi
 ## Targeted continuation, 20 December 2026 — rows 334–335
 
 [Local universality of nine unlisted A255916 candidates](research/2026-12-20-a255916-local-universality.md). Written proof of surjectivity modulo every positive integer, with the exact mixed index domains, plus 72 executed residue-set checks. For (5,3,57), global equality reduces to a specified ternary quadratic coset with a nonnegative-index constraint. Neither conjecture is settled and no Lean certification was performed. Total remains 31/371; sequential checkpoint 99 preserved.
+
+## Sequential continuation, 20 December 2026 — rows 102–103
+
+[Report](research/2026-12-20-batch-102-103.md): A105751 has a written factorial lower bound and exact normalized liminf 1 along nonzero terms, with a matching subsequence among indices p^e-1 and p^e+1. A107247 has exact modular periods for 2,3,5 and prime-index upper density at most 2343486/44433571. Both are partial; the executed arithmetic certificates are not Lean proofs. Total remains 31/371. Next sequential checkpoint **104** (A108129); earlier 61–65 reproduction gap retained.
