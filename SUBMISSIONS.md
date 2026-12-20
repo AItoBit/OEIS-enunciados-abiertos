@@ -84,3 +84,7 @@ The files below are attributed to their original contributors. They are the thre
 ## A034693 upstream draft attempt (17 December 2026)
 
 Prepared a documentation-only branch from upstream main at c11508210912a7984671a77979dfd16aa72e4648: [compare](https://github.com/google-deepmind/formal-conjectures/compare/main...AItoBit:oeis-a034693-certified-results-draft), commit [24974ea](https://github.com/AItoBit/formal-conjectures/commit/24974eaf6270889e9da0c22a5dbe78b5649c8d11). Both verified results are referenced; no declaration/category changes or invented Palomar link. The attempt to open an upstream draft PR returned HTTP 403 (Resource not accessible by integration). No PR number exists and no upstream CI run is claimed. Palomar registration and human review remain pending.
+
+## 20 December 2026
+
+[PR #10692](https://github.com/google-deepmind/formal-conjectures/pull/10692) confirmed merged after the proof references were removed and the Ordowski/Greathouse attributions retained. This does not mark the two statements research solved. Their separate exact-type Lean CI remains valid. [Row 96 report](research/2026-12-20-a103662-suffix-obstruction.md) is partial and no new upstream PR or CI was initiated. Bounded Palomar searches produced no indexed matching entries for A034693, A100800, A113258 or A160324; registry and human-review gates remain. No duplicate submitted.
