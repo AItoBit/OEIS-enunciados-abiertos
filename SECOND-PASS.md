@@ -132,3 +132,7 @@ The [39 separate arithmetic controls](verification/controls/README.md) test a wi
 ## Focused batch, 20 December 2026 — rows 97–98 and row 196 reconciliation
 
 [Report](research/2026-12-20-batch-097-098.md): A104320 has a stronger external finite bound and a written zero-density consequence; A105020 has a written equivalence to binary Goldbach, with its endpoint rigidity lemma independently [kernel-checked](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/50622390850) on Lean 4.34.1. Both remain partial. Row 196's [exact successful replay](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/50607999605/job/156157653713) is reconciled in the main ledger: 31/371 (20 proofs, 11 refutations), with original proof credited to TheSil. No additional full certification in this batch. The next sequential checkpoint is **99**. No duplicate or premature upstream PR; earlier 61–65 reproducibility gap preserved.
+
+## Targeted continuation, 20 December 2026 — rows 334–335
+
+[Local universality of nine unlisted A255916 candidates](research/2026-12-20-a255916-local-universality.md). Written proof of surjectivity modulo every positive integer, with the exact mixed index domains, plus 72 executed residue-set checks. For (5,3,57), global equality reduces to a specified ternary quadratic coset with a nonnegative-index constraint. Neither conjecture is settled and no Lean certification was performed. Total remains 31/371; sequential checkpoint 99 preserved.
