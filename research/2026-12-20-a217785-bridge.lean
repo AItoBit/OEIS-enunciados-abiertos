@@ -17,7 +17,22 @@ private lemma coeff_polyS (n j : ℕ) :
   classical
   unfold polyS
   rw [Polynomial.finsetSum_coeff]
-  simp [Polynomial.coeff_C_mul_X_pow, Finset.sum_ite_eq]
+  simp only [Polynomial.coeff_C_mul_X_pow]
+  by_cases hj : j < n + 1
+  · rw [if_pos hj, Finset.sum_eq_single j]
+    · simp
+    · intro i hi hne
+      simp [Ne.symm hne]
+    · intro hjnot
+      exact (hjnot (Finset.mem_range.mpr hj)).elim
+  · rw [if_neg hj]
+    apply Finset.sum_eq_zero
+    intro i hi
+    have hne : j ≠ i := by
+      intro h
+      subst i
+      exact hj (Finset.mem_range.mp hi)
+    simp [hne]
 
 private lemma reverse_reverse_of_coeff_zero_ne_zero {q : ℚ[X]}
     (h0 : q.coeff 0 ≠ 0) : q.reverse.reverse = q := by
@@ -73,7 +88,7 @@ private lemma reverse_eq_target (n : ℕ) :
   by_cases hj : j ≤ n
   · rw [Polynomial.revAt_le hj, if_pos (by omega), if_pos (by omega)]
     have he : n + 1 - (n - j) = j + 1 := by omega
-    rw [he] <;> push_cast
+    rw [he] <;> rfl
   · rw [Polynomial.revAt_eq_self_of_lt (by omega), if_neg (by omega),
         if_neg (by omega)] <;> norm_num
 
@@ -83,7 +98,7 @@ theorem exact_row196 (n : ℕ) (hn : 1 ≤ n) :
   have hp := EventualIrreducibility.universal_irreducible_rat (n + 1) (by omega)
   have h0 : (EventualIrreducibility.fQ (n + 1)).coeff 0 ≠ 0 := by
     simp [EventualIrreducibility.fQ, Polynomial.coeff_map,
-      EventualIrreducibility.coeff_fInt]
+      EventualIrreducibility.coeff_fInt] <;> positivity
   rw [← reverse_eq_target n]
   apply irreducible_of_reverse
   · rw [Polynomial.coeff_zero_reverse]
