@@ -116,3 +116,7 @@ The [39 separate arithmetic controls](verification/controls/README.md) test a wi
 ## Targeted research, 20 December 2026
 
 [Row 96: A103662 fixed-suffix obstruction](research/2026-12-20-a103662-suffix-obstruction.md). Recovered and verified the original ZIP against the repository snapshot. Excluded every odd base and every multiple of ten; proved that arbitrarily long zeroless suffixes are possible, so fixed-suffix modular sieves cannot settle the remaining even-base case. Exact finite checks passed; Lean certification pending. Count remains 30/371. Next sequential row: 97. A034693 attribution PR #10692 confirmed merged; proof registration remains separate.
+
+## Targeted revisit, 20 December 2026 — row 19
+
+[Exact A007406 p-adic tree certificate](research/2026-12-20-a007406-padic-tree.md). For all composite n, no prime p<100000 dividing n can divide the numerator of S_(n-1). The proof combines a universal pruning lemma, the exact root scan of 454386942 residues and the exhaustive verification of 33693 children of the only three surviving roots. Thus the conjecture holds for every n>3 with prime factors below 100000, without a bound on n, and for all prime n>3. The unrestricted prime range and Lean certification remain open. Current upstream snapshot comparison and external proof triage did not establish a new full exact target. Certified total remains 30/371; sequential checkpoint row 97 preserved.
