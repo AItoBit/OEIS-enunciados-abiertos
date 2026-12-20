@@ -1,0 +1,45 @@
+name: OEIS A105020 - endpoint rigidity
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/oeis-a105020-reduction.yml'
+      - 'research/2026-12-20-a105020-endpoints.lean'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile isolated arithmetic lemma against pinned Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/mathlib"
+          cd "$RUNNER_TEMP/mathlib"
+          git remote add origin https://github.com/leanprover-community/mathlib4.git
+          git fetch --depth 1 origin d13f23b723b8a846827a245b89c10fc7d3f11612
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          cp "$GITHUB_WORKSPACE/research/2026-12-20-a105020-endpoints.lean" Endpoints.lean
+          lean --version
+          lake exe cache get
+          lake env lean Endpoints.lean | tee "$RUNNER_TEMP/endpoints.log"
+          python3 - <<'PY'
+          import os, pathlib, re
+          s=pathlib.Path(os.environ['RUNNER_TEMP'],'endpoints.log').read_text()
+          m=re.search(r"'OeisA105020Reduction\.endpoints_canonical' depends on axioms:\s*\[([^\]]*)\]",s)
+          assert m, 'Missing axiom audit'
+          used={x.strip() for x in m.group(1).split(',') if x.strip()}
+          assert used <= {'propext','Classical.choice','Quot.sound'},used
+          print('PASS partial lemma audit',sorted(used))
+          PY
