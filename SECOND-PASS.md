@@ -112,3 +112,7 @@ The [39 separate arithmetic controls](verification/controls/README.md) test a wi
 ## Focused pilot, batch 2 (17 December 2026)
 
 [Report](research/2026-12-17-pilot-02.md): bounded review of rows 81 and 104 and publication requirements for the already certified rows 27–28. No new complete result; ledger remains 30/371 (19 proofs, 11 refutations). Prefer on-demand batches while usage is constrained. Sequential checkpoint row 96 and all earlier records retained.
+
+## Targeted research, 20 December 2026
+
+[Row 96: A103662 fixed-suffix obstruction](research/2026-12-20-a103662-suffix-obstruction.md). Recovered and verified the original ZIP against the repository snapshot. Excluded every odd base and every multiple of ten; proved that arbitrarily long zeroless suffixes are possible, so fixed-suffix modular sieves cannot settle the remaining even-base case. Exact finite checks passed; Lean certification pending. Count remains 30/371. Next sequential row: 97. A034693 attribution PR #10692 confirmed merged; proof registration remains separate.
