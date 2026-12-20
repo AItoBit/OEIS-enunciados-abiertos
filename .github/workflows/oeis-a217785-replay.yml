@@ -1,0 +1,61 @@
+name: OEIS A217785 - pinned external proof replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/oeis-a217785-replay.yml'
+      - 'research/2026-12-20-a217785-bridge.lean'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch and audit pinned external source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --no-checkout https://github.com/TheSil/mse_3218248.git "$RUNNER_TEMP/a217785"
+          cd "$RUNNER_TEMP/a217785"
+          git checkout --detach b33e63c1b58c0df0404cef5d32dd28a914e98023
+          test "$(git hash-object Proof.lean)" = 926f48618e7f9a035581f86e943fdb2417ec4d93
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          cp "$GITHUB_WORKSPACE/research/2026-12-20-a217785-bridge.lean" Bridge.lean
+          python3 - <<'PY'
+          import pathlib, re
+          for path in ('Proof.lean','Bridge.lean'):
+              s=pathlib.Path(path).read_text()
+              # Static preflight only; the transitive kernel audit below is decisive.
+              s=re.sub(r'/\-[\s\S]*?\-/', '', s)
+              s=re.sub(r'--[^\n]*','',s)
+              assert not re.search(r'\b(?:sorry|admit|native_decide|sorryAx|ofReduceBool|trustCompiler)\b|^\s*(?:axiom|unsafe)\s',s,re.M),path
+          PY
+      - name: Compile original proof and exact target
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/a217785"
+          lean --version
+          lake exe cache get
+          lake build Proof
+          lake env lean Bridge.lean | tee "$RUNNER_TEMP/a217785-audit.log"
+          python3 - <<'PY'
+          import os, pathlib, re
+          s=pathlib.Path(os.environ['RUNNER_TEMP'],'a217785-audit.log').read_text()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for name in ['EventualIrreducibility.universal_irreducible_rat','OeisA217785.exact_row196']:
+              m=re.search(re.escape("'"+name+"'")+r" depends on axioms:\s*\[([^\]]*)\]",s)
+              assert m, 'Missing axiom audit: '+name
+              used=set(x.strip() for x in m.group(1).split(',') if x.strip())
+              assert used <= allowed,(name,used-allowed)
+              print('PASS exact audit',name,sorted(used))
+          PY
