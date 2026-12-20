@@ -140,3 +140,7 @@ The [39 separate arithmetic controls](verification/controls/README.md) test a wi
 ## Sequential continuation, 20 December 2026 — rows 102–103
 
 [Report](research/2026-12-20-batch-102-103.md): A105751 has a written factorial lower bound and exact normalized liminf 1 along nonzero terms, with a matching subsequence among indices p^e-1 and p^e+1. A107247 has exact modular periods for 2,3,5 and prime-index upper density at most 2343486/44433571. Both are partial; the executed arithmetic certificates are not Lean proofs. Total remains 31/371. Next sequential checkpoint **104** (A108129); earlier 61–65 reproduction gap retained.
+
+## Sequential continuation — 20 December 2026, rows 117, 119–120
+
+[Report](research/2026-12-20-batch-117-120.md). A111114: exact sieve to index 1,000,000, 653 drops including 283 beyond 100,000, and a written proof that sufficiently late drops have size one. A113010: exact GMP enumeration excludes all additional fixed points below 10^100000. A113213: finite-distance obstruction certified by [CI 50656624246](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/50656624246), with only the three standard axioms. The full targets remain open. Row 118 is already certified. Three new partial entries; **31/371** complete. Next sequential checkpoint **121**.
