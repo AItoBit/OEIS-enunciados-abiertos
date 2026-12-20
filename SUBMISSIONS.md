@@ -128,3 +128,7 @@ The current upstream PROOFS/AGENTS/CONTRIBUTING policies permit status-only chan
 ## 20 December 2026 — rows 99–101
 
 [Research report](research/2026-12-20-batch-099-101.md). Rows 99–100: exact finite partition of starts 1..10000, 38 distinct exit classes through cutoff 10^18, matching existing conjectural A105233; T. D. Noe's five-orbit report through 10^30 is stronger than our local five-orbit cutoff. Row 101: written proof of zero lower asymptotic density of square indices; infinitude remains open. Existing #8312 addresses the separate three-square conjecture. No new complete solution, no new upstream PR or CI, no new Palomar claim. Prior CI 50607999605 and 50622390850 both checked completed/success. Lean/Lake absent locally; current contribution policies checked. Prior submission records preserved. Next sequential row 102; 31/371 complete.
+
+## 20 December 2026 — rows 102–103
+
+[Partial research report](research/2026-12-20-batch-102-103.md) and executable arithmetic certificates published in the campaign repository. Neither exact original target is completely solved; no upstream PR or CI claimed. A105751 still requires a cancellation upper bound and eventual nonvanishing, and A107247 still requires the next prime value. Existing certifications and PR records retained.
