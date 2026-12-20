@@ -104,3 +104,7 @@ Prepared a documentation-only branch from upstream main at c11508210912a7984671a
 ## 20 December 2026 — exact replay reconciliation and rows 97–98
 
 [Row 196 CI 50607999605](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/50607999605/job/156157653713) succeeded; the exact target and TheSil's underlying theorem both report only the standard axioms. [Independent evidence](replay/independent-exact.json) and main ledger reconciled; total 31/371. No new PR: bounded searches did not confirm a matching Palomar entry or exact existing upstream conjecture_3 PR; third-party attribution, human review and the appropriate publication route are unresolved. The current upstream AGENTS/PROOFS/CONTRIBUTING rules were checked, including the status-only distinction and pending registry submission rule. [Rows 97–98 report](research/2026-12-20-batch-097-098.md) contains partial results, including [CI 50622390850](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/50622390850) for the row-98 endpoint lemma only. No upstream CI claimed. Preserve previous records.
+
+## 20 December 2026 — A255916
+
+[Local universality research](research/2026-12-20-a255916-local-universality.md), rows 334–335. Existing [issue #9678](https://github.com/google-deepmind/formal-conjectures/issues/9678) credits the finite-search candidates to LautaroPetaccio, with independent finite checks by viftode4. The new local argument is not global universality or a kernel-verified result. No new PR or CI run; no duplicate issue created. Count remains 31/371.
