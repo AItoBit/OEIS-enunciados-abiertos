@@ -92,3 +92,7 @@ Prepared a documentation-only branch from upstream main at c11508210912a7984671a
 ## 20 December 2026 — A007406
 
 [Research and arithmetic certificate](research/2026-12-20-a007406-padic-tree.md) (row 19). No new upstream PR or CI run: the unrestricted conjecture remains open and the written/finite certificate has not been replayed in Lean. Search found closed correction #4417, not a resolution of the current target. Preserve existing entries and all prior certifications.
+
+## 20 December 2026 — A217785 conjecture 3
+
+[External proof integration](research/2026-12-20-a217785-external-proof.md), row 196. [Independent replay](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/50605230011) in progress. Prior #9235 concerns the distinct conjecture_4 if-direction; no exact conjecture_3 PR found in bounded search. No new upstream PR opened, pending exact compilation, axiom audit and submission/attribution review. No upstream CI claimed. TheSil credited for the external proof.
