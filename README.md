@@ -4,11 +4,11 @@
 
 This project tracks 371 distinct declarations from 228 modules in the [12 December 2026 snapshot of Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/OEIS). Each row links to the statement, gives a mathematical observation or a remaining obstacle and records related work where available.
 
-## Results as of 15 December 2026
+## Results as of 20 December 2026
 
-**30 of 371 statements have a complete Lean result reproduced here.** There are 19 proofs and 11 refutations. These are [individually checked formalizations](replay/README.md) with credit, source revisions, file hashes and build logs. Our shorter proof for row 147 settles the same statement and is counted once. The [18 local proof files](Proofs/) also contain partial results, which do not add to the total.
+**31 of 371 statements have a complete Lean result reproduced here.** There are 20 proofs and 11 refutations. The [historical checks](replay/README.md) and [three independent exact replays](replay/independent-exact.json) record credits, pinned sources and successful build/axiom logs. Our shorter proof for row 147 settles the same statement and is counted once. The [18 local proof files](Proofs/) also contain partial results, which do not add to the total.
 
-The total includes [row 276](replay/Row276.md), for which seven Lean modules cover 7,587 indices. The combined proof is checked against the exact original proposition. The three A234360 counterexamples were discovered by Dev Pratap Singh. The other 343 rows have no full proof or disproof certified in this review. A status here describes the evidence collected for the supplied snapshot. It does not determine the current state of the literature.
+The total includes [row 276](replay/Row276.md), for which seven Lean modules cover 7,587 indices. The combined proof is checked against the exact original proposition. The three A234360 counterexamples were discovered by Dev Pratap Singh. The other 340 rows have no full proof or disproof certified in this review. A status here describes the evidence collected for the supplied snapshot. It does not determine the current state of the literature.
 
 Every row has a mathematical note, a reproducible program and a link into its output. Some programs check only small cases or approximate a quantity. The [reproduction guide](certificates/README.md) explains what was measured. The [combined rerun](verification/finite-recheck.txt) reproduced all 19 recorded outputs for the 371 entries. Use [the batch checker](verification/recheck.py) to rerun all 19 programs linked by the ledger. Run `python3 verification/validate.py` from the root to check the ledger, proof hashes and result counts.
 

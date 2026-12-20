@@ -1,0 +1,44 @@
+[
+  {
+    "row": 27,
+    "declaration": "OeisA34693.a_isBigO",
+    "replay": "DISPROOF",
+    "status": "Verified refutation",
+    "local": "research/2026-12-16-pilot-a034693-replay.sh",
+    "git_blob": "104831ff6b7df070bf0bd0543c0f7195d8a5e7e4",
+    "run": "49867293246",
+    "job": "153667787753",
+    "conclusion": "success",
+    "wrapper": "OeisA34693.pilot_row27",
+    "audit": "2026-12-16T18:08:37.2999757Z 'OeisA34693.pilot_row27' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "pass": "2026-12-16T18:08:37.4348680Z PASS exact row 27: ['Classical.choice', 'Quot.sound', 'propext']"
+  },
+  {
+    "row": 28,
+    "declaration": "OeisA34693.a_unbounded",
+    "replay": "SOLUTION",
+    "status": "Verified proof",
+    "local": "research/2026-12-16-pilot-a034693-replay.sh",
+    "git_blob": "104831ff6b7df070bf0bd0543c0f7195d8a5e7e4",
+    "run": "49867293246",
+    "job": "153667787753",
+    "conclusion": "success",
+    "wrapper": "OeisA34693.pilot_row28",
+    "audit": "2026-12-16T18:08:37.3002868Z 'OeisA34693.pilot_row28' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "pass": "2026-12-16T18:08:37.4349655Z PASS exact row 28: ['Classical.choice', 'Quot.sound', 'propext']"
+  },
+  {
+    "row": 196,
+    "declaration": "OeisA217785.conjecture_3",
+    "replay": "SOLUTION",
+    "status": "Verified proof",
+    "local": "research/2026-12-20-a217785-bridge.lean",
+    "git_blob": "fbb329dae001444278bb91810b6248ca39f26b62",
+    "run": "50607999605",
+    "job": "156157653713",
+    "conclusion": "success",
+    "wrapper": "OeisA217785.exact_row196",
+    "audit": "2026-12-20T09:35:48.0547073Z 'OeisA217785.exact_row196' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "pass": "2026-12-20T09:35:48.3315641Z PASS exact audit OeisA217785.exact_row196 ['Classical.choice', 'Quot.sound', 'propext']"
+  }
+]

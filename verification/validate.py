@@ -88,6 +88,25 @@ if (root/'replay/results.tsv').is_file():
             assert set(result['detail'].split(','))<={'Classical.choice','propext','Quot.sound'}
             value='Verified proof' if result['status']=='SOLUTION' else 'Verified refutation'
             assert expected.setdefault(i,value)==value
+# Separate exact replays added after the historical 28-result audit.
+historical_expected=dict(expected)
+independent=json.loads(read("replay/independent-exact.json"))
+assert len(independent)==len({r["row"] for r in independent})==3
+for record in independent:
+    i=record["row"]
+    row=rows[i-1]
+    assert i not in expected and row["declaration"]==record["declaration"]
+    assert row["replay"]==record["replay"] and row["status"]==record["status"]
+    assert record["status"]==("Verified proof" if record["replay"]=="SOLUTION" else "Verified refutation")
+    assert record["replay"] in ("SOLUTION","DISPROOF") and record["conclusion"]=="success"
+    data=(root/record["local"]).read_bytes()
+    blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()
+    assert blob==record["git_blob"],i
+    match=re.search(r"'"+re.escape(record["wrapper"])+r"' depends on axioms: \[(.*?)\]$",record["audit"])
+    assert match and set(match[1].split(", "))<={"propext","Classical.choice","Quot.sound"},i
+    assert "PASS exact " in record["pass"] and record["run"].isdigit() and record["job"].isdigit()
+    expected[i]=record["status"]
+
 for i,(s,r,md) in enumerate(zip(source,rows,entry),1):
     assert int(r['row'])==i and md.startswith(f"| {i} | ")
     assert (s['oeis'],s['declaracion_lean'],s['fuente_lean'])==(r['oeis'],r['declaration'],r['source'])
@@ -124,8 +143,8 @@ if (root/'replay/results.tsv').is_file():
         assert line.split()==['RESULT',item['row'],item['declaration'],item['status'],item['sha256']]+item['detail'].split()
         assert ('/runs/'+item['run']+'/job/'+item['job']) in read('replay/README.md')
     assert Counter(item['status'] for item in results)=={'SOLUTION':18,'DISPROOF':9}
-    assert len(expected)==28
-    print('28 complete results, including the 7-module verification of row 276.')
+    assert len(historical_expected)==28 and len(expected)==31
+    print('31 complete results: 28 historical and 3 independent exact replays.')
 
 # Check the two size-bound records and the support of the interval calculation.
 def terminal_counts(filename):
