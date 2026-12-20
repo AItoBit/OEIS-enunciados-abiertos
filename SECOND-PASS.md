@@ -120,3 +120,7 @@ The [39 separate arithmetic controls](verification/controls/README.md) test a wi
 ## Targeted revisit, 20 December 2026 — row 19
 
 [Exact A007406 p-adic tree certificate](research/2026-12-20-a007406-padic-tree.md). For all composite n, no prime p<100000 dividing n can divide the numerator of S_(n-1). The proof combines a universal pruning lemma, the exact root scan of 454386942 residues and the exhaustive verification of 33693 children of the only three surviving roots. Thus the conjecture holds for every n>3 with prime factors below 100000, without a bound on n, and for all prime n>3. The unrestricted prime range and Lean certification remain open. Current upstream snapshot comparison and external proof triage did not establish a new full exact target. Certified total remains 30/371; sequential checkpoint row 97 preserved.
+
+## Immediate focused run, 20 December 2026 — row 196
+
+[External A217785 irreducibility proof and exact-type adapter](research/2026-12-20-a217785-external-proof.md). Theorem by TheSil covers the reciprocal polynomial; the explicit index shift n+1 and coefficient reversal give the exact frozen/current target. [CI run 50605230011](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/50605230011) is in progress; source audit passed, compilation and axiom audit pending. Do not count as a new certification until logs pass. Total remains 30/371. Next sequential row 97 preserved.
