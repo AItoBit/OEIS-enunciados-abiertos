@@ -55,7 +55,7 @@ private lemma irreducible_of_reverse {q : ℚ[X]} (h0 : q.coeff 0 ≠ 0)
     have hb0 : b.coeff 0 ≠ 0 := right_ne_zero_of_mul hab0
     have hrev : q.reverse = a.reverse * b.reverse := by
       rw [hab, Polynomial.reverse_mul_of_domain]
-    rcases hr.isUnit_or_isUnit a.reverse b.reverse hrev with ha | hb
+    rcases hr.isUnit_or_isUnit hrev with ha | hb
     · exact Or.inl (unit_of_reverse_unit ha0 ha)
     · exact Or.inr (unit_of_reverse_unit hb0 hb)
 
@@ -65,8 +65,7 @@ private lemma reverse_eq_target (n : ℕ) :
   have hd : (EventualIrreducibility.fQ (n + 1)).natDegree = n := by
     unfold EventualIrreducibility.fQ
     rw [(EventualIrreducibility.monic_fInt (n + 1) (by omega)).natDegree_map]
-    rw [EventualIrreducibility.natDegree_fInt (n + 1) (by omega)]
-    omega
+    rw [EventualIrreducibility.natDegree_fInt (n + 1) (by omega)] <;> omega
   ext j
   rw [Polynomial.coeff_reverse, hd, Polynomial.coeff_map, coeff_polyS]
   unfold EventualIrreducibility.fQ
@@ -74,10 +73,9 @@ private lemma reverse_eq_target (n : ℕ) :
   by_cases hj : j ≤ n
   · rw [Polynomial.revAt_le hj, if_pos (by omega), if_pos (by omega)]
     have he : n + 1 - (n - j) = j + 1 := by omega
-    rw [he]
-    push_cast
+    rw [he] <;> push_cast
   · rw [Polynomial.revAt_eq_self_of_lt (by omega), if_neg (by omega),
-        if_neg (by omega)]
+        if_neg (by omega)] <;> norm_num
 
 /-- Exact original type, with no conjecture declaration imported or used. -/
 theorem exact_row196 (n : ℕ) (hn : 1 ≤ n) :
