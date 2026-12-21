@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: AItoBit/formal-conjectures
-          ref: c37e93d1a3c8d59c941ec45dfa540399feb0e3f4
+          ref: 2e86e74bbe09efe4d258629af465d15b55b54918
           persist-credentials: false
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
@@ -30,6 +30,21 @@ jobs:
           git -C .lake/packages/mathlib rev-parse HEAD
           mapfile -t targets < <(awk '/^import / {print $2}' Audit.lean)
           for t in "${targets[@]}"; do f="$(echo "$t" | tr . / | sed 's/[«»]//g')"; sha256sum "$f.lean"; done
-          lake --wfail build "${targets[@]}"
+          build_status=0
+          lake --wfail build "${targets[@]}" || build_status=$?
+          if [ "$build_status" -ne 0 ]; then
+            echo "Inspecting successfully compiled modules for diagnostics"
+            python3 - <<'PY'
+          import pathlib,re
+          src=pathlib.Path("Audit.lean").read_text()
+          for number in re.findall(r'«([0-9]+)»', src):
+              if not pathlib.Path(f".lake/build/lib/lean/FormalConjectures/OEIS/{number}.olean").exists():
+                  src=src.replace(f"import FormalConjectures.OEIS.«{number}»\n","")
+                  src="\n\n".join(b for b in src.split("\n\n") if f"OeisA{number}." not in b)
+          pathlib.Path("Diagnostics.lean").write_text(src)
+          PY
+            lake env lean Diagnostics.lean
+            exit "$build_status"
+          fi
           lake env lean Audit.lean | tee report.txt
           if grep -E 'sorryAx|ofReduceBool|trustCompiler' report.txt; then exit 1; fi
