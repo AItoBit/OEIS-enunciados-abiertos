@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: AItoBit/formal-conjectures
-          ref: dbdc47637658cce5fadc6079f251b864eee3b1b5
+          ref: 9ee5778a34c14049133d38ba2274eee86c0cc9a5
           persist-credentials: false
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
